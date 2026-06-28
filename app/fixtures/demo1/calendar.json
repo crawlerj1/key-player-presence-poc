@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "event_ref": "EVT-001",
+      "timestamp": "2026-05-01T10:00:00Z",
+      "organizer_ref": "C-02",
+      "attendees": [
+        {
+          "contact_ref": "C-01",
+          "rsvp_status": "accepted",
+          "attended": false
+        },
+        {
+          "contact_ref": "C-02",
+          "rsvp_status": "accepted",
+          "attended": true
+        }
+      ]
+    },
+    {
+      "event_ref": "EVT-002",
+      "timestamp": "2026-05-15T10:00:00Z",
+      "organizer_ref": "C-02",
+      "attendees": [
+        {
+          "contact_ref": "C-01",
+          "rsvp_status": "pending",
+          "attended": false
+        },
+        {
+          "contact_ref": "C-02",
+          "rsvp_status": "accepted",
+          "attended": true
+        }
+      ]
+    },
+    {
+      "event_ref": "EVT-003",
+      "timestamp": "2026-06-01T10:00:00Z",
+      "organizer_ref": "C-02",
+      "attendees": [
+        {
+          "contact_ref": "C-01",
+          "rsvp_status": "accepted",
+          "attended": false
+        },
+        {
+          "contact_ref": "C-02",
+          "rsvp_status": "accepted",
+          "attended": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "threads": [
+    {
+      "thread_ref": "THR-001",
+      "messages": [
+        {
+          "message_ref": "MSG-001",
+          "timestamp": "2026-05-02T09:00:00Z",
+          "sender_ref": "C-02",
+          "to_refs": ["C-04"],
+          "cc_refs": ["C-03"],
+          "body": "Thanks for the call. I'll pull together our internal org chart so you know who else is involved on our side."
+        },
+        {
+          "message_ref": "MSG-002",
+          "timestamp": "2026-05-03T11:30:00Z",
+          "sender_ref": "C-02",
+          "to_refs": ["C-04"],
+          "cc_refs": ["C-03"],
+          "body": "Here is the org chart as promised, plus an intro to our finance lead so you can get budget questions answered directly."
+        },
+        {
+          "message_ref": "MSG-003",
+          "timestamp": "2026-06-18T14:00:00Z",
+          "sender_ref": "C-02",
+          "to_refs": ["C-04"],
+          "cc_refs": ["C-03"],
+          "body": "Following up after our last sync, sending over the updated rollout timeline we discussed."
+        }
+      ]
+    }
+  ]
+}

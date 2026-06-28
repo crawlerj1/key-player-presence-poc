@@ -1,0 +1,80 @@
+{
+  "deal_id": "DEAL-001",
+  "detector": "key_player_presence",
+  "generated_at": "2026-06-27T00:00:00Z",
+  "model_version": "kpp-poc-0.1",
+  "key_players": [
+    {
+      "role": "economic_buyer",
+      "contact_ref": "C-01",
+      "role_source": "crm",
+      "confidence": 0.98,
+      "budget_authority_known": true,
+      "evidence": [
+        {
+          "source_system": "crm",
+          "event_ref": "crm-contact-C-01",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "Contact is assigned the economic_buyer role in the CRM."
+        }
+      ]
+    }
+  ],
+  "presence_findings": [
+    {
+      "role": "economic_buyer",
+      "state": "at_risk",
+      "absence_patterns": [
+        "invited_never_joins",
+        "last_touch_decayed"
+      ],
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "source_system": "calendar",
+          "event_ref": "contact-C-01-invited-never-joins",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "Contact was invited to multiple meetings but attended none."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "contact-C-01-last-touch-decayed",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "No recorded contact found for this role."
+        }
+      ]
+    },
+    {
+      "role": "champion",
+      "state": "absent",
+      "absence_patterns": [
+        "absent_entirely"
+      ],
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source_system": "crm",
+          "event_ref": "none",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "No CRM role assigned and no behavioural match found in any source."
+        }
+      ]
+    },
+    {
+      "role": "decision_maker",
+      "state": "absent",
+      "absence_patterns": [
+        "absent_entirely"
+      ],
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source_system": "crm",
+          "event_ref": "none",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "No CRM role assigned and no behavioural match found in any source."
+        }
+      ]
+    }
+  ]
+}

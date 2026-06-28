@@ -1,0 +1,12 @@
+[project]
+name = "key-player-poc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "agno>=2.6.20",
+    "datetime>=6.0",
+    "openai>=2.44.0",
+    "pydantic-settings>=2.14.2",
+]

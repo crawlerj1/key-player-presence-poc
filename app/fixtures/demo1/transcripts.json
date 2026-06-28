@@ -1,0 +1,61 @@
+{
+  "meetings": [
+    {
+      "meeting_ref": "MTG-001",
+      "timestamp": "2026-05-01T10:00:00Z",
+      "attendees": ["C-02", "C-04"],
+      "segments": [
+        {
+          "segment_ref": "SEG-001",
+          "speaker_ref": "C-02",
+          "text": "We're excited about this and I think it solves a real problem for our team. Let me pull in the right people internally.",
+          "duration_seconds": 240
+        },
+        {
+          "segment_ref": "SEG-002",
+          "speaker_ref": "C-04",
+          "text": "Great, glad to hear it. Let's talk next steps.",
+          "duration_seconds": 60
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-002",
+      "timestamp": "2026-05-15T10:00:00Z",
+      "attendees": ["C-02", "C-04"],
+      "segments": [
+        {
+          "segment_ref": "SEG-003",
+          "speaker_ref": "C-02",
+          "text": "I sent over the org chart and made an intro to finance, hope that helps move things along.",
+          "duration_seconds": 90
+        },
+        {
+          "segment_ref": "SEG-004",
+          "speaker_ref": "C-04",
+          "text": "Yes, that was very helpful, thanks for following through so quickly.",
+          "duration_seconds": 180
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-003",
+      "timestamp": "2026-06-01T10:00:00Z",
+      "attendees": ["C-02", "C-04"],
+      "segments": [
+        {
+          "segment_ref": "SEG-005",
+          "speaker_ref": "C-02",
+          "text": "Sounds good, keep me posted.",
+          "duration_seconds": 20
+        },
+        {
+          "segment_ref": "SEG-006",
+          "speaker_ref": "C-04",
+          "text": "Will do, we'll send the updated timeline shortly.",
+          "duration_seconds": 220
+        }
+      ]
+    }
+  ]
+}

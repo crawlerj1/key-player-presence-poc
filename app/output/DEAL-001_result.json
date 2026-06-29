@@ -1,7 +1,7 @@
 {
   "deal_id": "DEAL-001",
   "detector": "key_player_presence",
-  "generated_at": "2026-06-27T00:00:00Z",
+  "generated_at": "2026-06-29T00:00:00Z",
   "model_version": "kpp-poc-0.1",
   "key_players": [
     {
@@ -14,7 +14,7 @@
         {
           "source_system": "crm",
           "event_ref": "crm-contact-Sarah Chen",
-          "timestamp": "2026-06-27T00:00:00Z",
+          "timestamp": "2026-06-29T00:00:00Z",
           "summary": "Contact is assigned the economic_buyer role in the CRM."
         }
       ]
@@ -23,26 +23,26 @@
       "role": "champion",
       "contact_ref": "Marcus Webb",
       "role_source": "inferred",
-      "confidence": 0.89,
+      "confidence": 0.88,
       "budget_authority_known": false,
       "evidence": [
         {
           "source_system": "transcript",
-          "event_ref": "SEG-010",
-          "timestamp": "2026-06-01T10:00:00Z",
-          "summary": "Said the spend must go through Sarah and offered to build the internal case."
+          "event_ref": "SEG-009",
+          "timestamp": "2026-05-15T10:00:00Z",
+          "summary": "Said the spend must ultimately go through Sarah and offered to build the internal case."
         },
         {
           "source_system": "transcript",
-          "event_ref": "SEG-010",
-          "timestamp": "2026-06-01T10:00:00Z",
-          "summary": "Sent the org chart promptly and introduced the finance lead after promising both."
+          "event_ref": "SEG-005",
+          "timestamp": "2026-05-15T10:00:00Z",
+          "summary": "Sent the org chart promptly and introduced finance after promising to do so."
         },
         {
-          "source_system": "transcript",
-          "event_ref": "SEG-010",
-          "timestamp": "2026-06-01T10:00:00Z",
-          "summary": "Kept stakeholders informed and shared an updated rollout timeline to advance next steps."
+          "source_system": "email",
+          "event_ref": "MSG-003",
+          "timestamp": "2026-06-18T14:00:00Z",
+          "summary": "Proactively shared an updated rollout timeline and kept stakeholders informed."
         }
       ]
     }
@@ -60,13 +60,13 @@
         {
           "source_system": "calendar",
           "event_ref": "contact-Sarah Chen-invited-never-joins",
-          "timestamp": "2026-06-27T00:00:00Z",
+          "timestamp": "2026-06-29T00:00:00Z",
           "summary": "Contact was invited to multiple meetings but attended none."
         },
         {
           "source_system": "email",
           "event_ref": "contact-Sarah Chen-last-touch-decayed",
-          "timestamp": "2026-06-27T00:00:00Z",
+          "timestamp": "2026-06-29T00:00:00Z",
           "summary": "No recorded contact found for this role."
         }
       ]
@@ -83,14 +83,14 @@
         {
           "source_system": "transcript",
           "event_ref": "contact-Marcus Webb-engagement-declining",
-          "timestamp": "2026-06-27T00:00:00Z",
+          "timestamp": "2026-06-29T00:00:00Z",
           "summary": "Speaking share dropped from 48% to 10% across meetings."
         },
         {
           "source_system": "email",
           "event_ref": "contact-Marcus Webb-last-touch-decayed",
           "timestamp": "2026-06-18T14:00:00Z",
-          "summary": "Last contact was 8 days ago, beyond the 5-day threshold."
+          "summary": "Last contact was 10 days ago, beyond the 5-day threshold."
         }
       ]
     },
@@ -105,7 +105,7 @@
         {
           "source_system": "crm",
           "event_ref": "none",
-          "timestamp": "2026-06-27T00:00:00Z",
+          "timestamp": "2026-06-29T00:00:00Z",
           "summary": "No CRM role assigned and no behavioural match found in any source."
         }
       ]
@@ -119,25 +119,53 @@
         "invited_never_joins",
         "last_touch_decayed"
       ],
-      "confidence": 0.9,
+      "confidence": 0.88,
       "evidence": [
         {
           "source_system": "calendar",
           "event_ref": "contact-Sarah Chen-economic_buyer",
-          "timestamp": "2026-06-27T00:00:00Z",
-          "summary": "Was invited to three meetings (May 1, May 15, June 1) but attended none."
+          "timestamp": "2026-06-29T00:00:00Z",
+          "summary": "Invited to three meetings (May 1, May 15, June 1) and attended none."
         },
         {
           "source_system": "calendar",
           "event_ref": "contact-Sarah Chen-economic_buyer",
-          "timestamp": "2026-06-27T00:00:00Z",
-          "summary": "No meeting participation or emails involving this contact are recorded."
+          "timestamp": "2026-06-29T00:00:00Z",
+          "summary": "No recorded emails or other interactions for this contact in the data."
         },
         {
           "source_system": "calendar",
           "event_ref": "contact-Sarah Chen-economic_buyer",
-          "timestamp": "2026-06-27T00:00:00Z",
-          "summary": "Last observed activity is the June 1 invite, which exceeds the 7-day economic buyer threshold."
+          "timestamp": "2026-06-29T00:00:00Z",
+          "summary": "Last recorded activity is the June 1 invite, 28 days before the evaluation date."
+        }
+      ]
+    },
+    {
+      "role": "champion",
+      "state": "at_risk",
+      "absence_patterns": [
+        "last_touch_decayed"
+      ],
+      "confidence": 0.78,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-010",
+          "timestamp": "2026-06-01T10:00:00Z",
+          "summary": "He sent a follow-up email with an updated rollout timeline on 2026-06-18."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-010",
+          "timestamp": "2026-06-01T10:00:00Z",
+          "summary": "He attended three meetings, most recently joining on 2026-06-01."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-010",
+          "timestamp": "2026-06-01T10:00:00Z",
+          "summary": "No recorded interaction from him since 2026-06-18."
         }
       ]
     },
@@ -152,7 +180,7 @@
         {
           "source_system": "crm",
           "event_ref": "none",
-          "timestamp": "2026-06-27T00:00:00Z",
+          "timestamp": "2026-06-29T00:00:00Z",
           "summary": "No contact identified for this role in any source."
         }
       ]

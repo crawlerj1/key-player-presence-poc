@@ -10,7 +10,9 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
-from app.service.loader import load_fixtures
+from app.service.loader import (_normalise_calendar, _normalise_crm,
+                                _normalise_emails, _normalise_transcripts,
+                                load_fixtures)
 from app.service.pipeline import run_pipeline
 
 st.set_page_config(
@@ -118,11 +120,17 @@ if submitted:
     if not parse_failed:
         result = None
         try:
+            normalised_bundle = {
+                "crm": _normalise_crm(parsed["crm"]),
+                "calendar": _normalise_calendar(parsed["calendar"]),
+                "emails": _normalise_emails(parsed["emails"]),
+                "transcripts": _normalise_transcripts(parsed["transcripts"]),
+            }
             with st.spinner("Running pipeline..."):
                 result = asyncio.run(
                     run_pipeline(
                         deal_id=deal_id,
-                        input_bundle=parsed,
+                        input_bundle=normalised_bundle,
                         evaluation_date=evaluation_date,
                     )
                 )

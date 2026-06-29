@@ -9,4 +9,5 @@ dependencies = [
     "datetime>=6.0",
     "openai>=2.44.0",
     "pydantic-settings>=2.14.2",
+    "streamlit>=1.38",
 ]

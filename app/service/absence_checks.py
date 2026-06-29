@@ -12,8 +12,8 @@ def _check_absent_entirely(contact_ref: str | None, role: str, identified_roles:
 def _check_invited_never_joins(contact_ref: str, calendar_events: list[dict]) -> bool:
     qualifying_events = []
     for event in calendar_events:
-        for attendee in event["attendees"]:
-            if attendee["contact_ref"] == contact_ref and attendee["rsvp_status"] in (
+        for attendee in event.get("attendees", []):
+            if attendee.get("contact_ref") == contact_ref and attendee.get("rsvp_status") in (
                 "accepted",
                 "pending",
             ):
@@ -22,20 +22,34 @@ def _check_invited_never_joins(contact_ref: str, calendar_events: list[dict]) ->
     if len(qualifying_events) < 2:
         return False
 
-    return all(not attendee["attended"] for attendee in qualifying_events)
+    for attendee in qualifying_events:
+        if attendee.get("attended", False):
+            return False
+
+    return True
 
 
-def _compute_speaking_time_trend(contact_ref: str, transcripts: list[dict]) -> list[float]:
-    trend: list[float] = []
+def _compute_speaking_time_trend(contact_ref, transcripts):
+    trend = []
+
     for meeting in transcripts:
-        total_duration = sum(seg["duration_seconds"] for seg in meeting["segments"])
-        contact_duration = sum(
-            seg["duration_seconds"]
-            for seg in meeting["segments"]
-            if seg["speaker_ref"] == contact_ref
-        )
-        speaking_share = contact_duration / total_duration if total_duration > 0 else 0.0
+        total_duration = 0
+        contact_duration = 0
+
+        for segment in meeting.get("segments", []):
+            duration = segment.get("duration_seconds", 0)
+            total_duration += duration
+
+            if segment.get("speaker_ref") == contact_ref:
+                contact_duration += duration
+
+        if total_duration > 0:
+            speaking_share = contact_duration / total_duration
+        else:
+            speaking_share = 0.0
+
         trend.append(speaking_share)
+
     return trend
 
 
@@ -54,18 +68,22 @@ def _find_last_touch_date(
     timestamps: list[datetime] = []
 
     for thread in email_threads:
-        for message in thread["messages"]:
-            if message["sender_ref"] == contact_ref:
+        for message in thread.get("messages", []):
+            if message.get("sender_ref") == contact_ref and message.get("timestamp") is not None:
                 timestamps.append(message["timestamp"])
 
     for event in calendar_events:
-        for attendee in event["attendees"]:
-            if attendee["contact_ref"] == contact_ref and attendee["attended"]:
+        for attendee in event.get("attendees", []):
+            if (
+                attendee.get("contact_ref") == contact_ref
+                and attendee.get("attended", False)
+                and event.get("timestamp") is not None
+            ):
                 timestamps.append(event["timestamp"])
 
     for meeting in transcripts:
-        for segment in meeting["segments"]:
-            if segment["speaker_ref"] == contact_ref:
+        for segment in meeting.get("segments", []):
+            if segment.get("speaker_ref") == contact_ref and meeting.get("timestamp") is not None:
                 timestamps.append(meeting["timestamp"])
 
     return max(timestamps) if timestamps else None
@@ -220,14 +238,15 @@ def run_absence_checks(
         logger.error(
             {
                 "msg": "absence_checks: failed",
-                "err": err,
+                "err_type": type(err).__name__,
+                "err_message": str(err),
                 "code": "ABSENCE_CHECKS_FAILED",
                 "data": {"role": role, "contact_ref": contact_ref},
             }
         )
         return AbsenceCheckResult(
             contact_ref=contact_ref,
-            absent_entirely=True,
+            absent_entirely=_check_absent_entirely(contact_ref, role, identified_roles),
             invited_never_joins=False,
             engagement_declining=False,
             last_touch_decayed=False,

@@ -3,56 +3,98 @@
     {
       "meeting_ref": "MTG-001",
       "timestamp": "2026-05-01T10:00:00Z",
-      "attendees": ["C-02", "C-04"],
+      "attendees": ["Marcus Webb", "Daniel Rosenthal", "seller"],
       "segments": [
         {
           "segment_ref": "SEG-001",
-          "speaker_ref": "C-02",
-          "text": "We're excited about this and I think it solves a real problem for our team. Let me pull in the right people internally.",
+          "speaker_ref": "Marcus Webb",
+          "text": "We've been looking at solutions in this space for a while. I think this genuinely solves the problem we have. Let me get the right people involved internally — I know who needs to be in the room and I can make that happen.",
           "duration_seconds": 240
         },
         {
           "segment_ref": "SEG-002",
-          "speaker_ref": "C-04",
-          "text": "Great, glad to hear it. Let's talk next steps.",
+          "speaker_ref": "Daniel Rosenthal",
+          "text": "Yeah, from my side there are a few things we'd need to check before moving forward. There's an internal process for this kind of thing. I'm not entirely sure of all the steps but I can look into it.",
+          "duration_seconds": 120
+        },
+        {
+          "segment_ref": "SEG-003",
+          "speaker_ref": "seller",
+          "text": "That would be great. Who else would typically be involved in a decision like this on your end?",
           "duration_seconds": 60
+        },
+        {
+          "segment_ref": "SEG-004",
+          "speaker_ref": "Daniel Rosenthal",
+          "text": "It usually goes through a few people. Legal probably, and then whoever holds the budget on our side. I'd have to check exactly how that works.",
+          "duration_seconds": 75
         }
       ]
     },
     {
       "meeting_ref": "MTG-002",
       "timestamp": "2026-05-15T10:00:00Z",
-      "attendees": ["C-02", "C-04"],
+      "attendees": ["Marcus Webb", "seller"],
       "segments": [
         {
-          "segment_ref": "SEG-003",
-          "speaker_ref": "C-02",
-          "text": "I sent over the org chart and made an intro to finance, hope that helps move things along.",
+          "segment_ref": "SEG-005",
+          "speaker_ref": "Marcus Webb",
+          "text": "I sent over the org chart and made an intro to finance as promised. Hope that helps move things along.",
           "duration_seconds": 90
         },
         {
-          "segment_ref": "SEG-004",
-          "speaker_ref": "C-04",
-          "text": "Yes, that was very helpful, thanks for following through so quickly.",
-          "duration_seconds": 180
+          "segment_ref": "SEG-006",
+          "speaker_ref": "seller",
+          "text": "Yes, that was really helpful. Quick question — is Sarah typically involved in these decisions? We noticed she hasn't been on the calls.",
+          "duration_seconds": 75
+        },
+        {
+          "segment_ref": "SEG-007",
+          "speaker_ref": "Marcus Webb",
+          "text": "She's aware of it. She's just been heads down on something else. I'm keeping her in the loop.",
+          "duration_seconds": 60
+        },
+        {
+          "segment_ref": "SEG-008",
+          "speaker_ref": "seller",
+          "text": "Got it. Who would need to approve this from here?",
+          "duration_seconds": 30
+        },
+        {
+          "segment_ref": "SEG-009",
+          "speaker_ref": "Marcus Webb",
+          "text": "It would need to go through Sarah ultimately since it touches her budget. But I can help build the case internally.",
+          "duration_seconds": 55
         }
       ]
     },
     {
       "meeting_ref": "MTG-003",
       "timestamp": "2026-06-01T10:00:00Z",
-      "attendees": ["C-02", "C-04"],
+      "attendees": ["Marcus Webb", "seller"],
       "segments": [
         {
-          "segment_ref": "SEG-005",
-          "speaker_ref": "C-02",
+          "segment_ref": "SEG-010",
+          "speaker_ref": "Marcus Webb",
           "text": "Sounds good, keep me posted.",
           "duration_seconds": 20
         },
         {
-          "segment_ref": "SEG-006",
-          "speaker_ref": "C-04",
-          "text": "Will do, we'll send the updated timeline shortly.",
+          "segment_ref": "SEG-011",
+          "speaker_ref": "seller",
+          "text": "Are we any closer to getting Sarah on a call? We really need her perspective before we can move the proposal forward. Has Daniel had a chance to look at the technical requirements?",
+          "duration_seconds": 140
+        },
+        {
+          "segment_ref": "SEG-012",
+          "speaker_ref": "Marcus Webb",
+          "text": "I'll follow up with her. Not sure about Daniel.",
+          "duration_seconds": 18
+        },
+        {
+          "segment_ref": "SEG-013",
+          "speaker_ref": "seller",
+          "text": "If it helps, we can put together a one-pager for Sarah specifically. Something short she can review without needing to sit through a full demo.",
           "duration_seconds": 220
         }
       ]

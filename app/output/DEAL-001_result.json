@@ -6,16 +6,43 @@
   "key_players": [
     {
       "role": "economic_buyer",
-      "contact_ref": "C-01",
+      "contact_ref": "Sarah Chen",
       "role_source": "crm",
       "confidence": 0.98,
       "budget_authority_known": true,
       "evidence": [
         {
           "source_system": "crm",
-          "event_ref": "crm-contact-C-01",
+          "event_ref": "crm-contact-Sarah Chen",
           "timestamp": "2026-06-27T00:00:00Z",
           "summary": "Contact is assigned the economic_buyer role in the CRM."
+        }
+      ]
+    },
+    {
+      "role": "champion",
+      "contact_ref": "Marcus Webb",
+      "role_source": "inferred",
+      "confidence": 0.89,
+      "budget_authority_known": false,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-010",
+          "timestamp": "2026-06-01T10:00:00Z",
+          "summary": "Said the spend must go through Sarah and offered to build the internal case."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-010",
+          "timestamp": "2026-06-01T10:00:00Z",
+          "summary": "Sent the org chart promptly and introduced the finance lead after promising both."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-010",
+          "timestamp": "2026-06-01T10:00:00Z",
+          "summary": "Kept stakeholders informed and shared an updated rollout timeline to advance next steps."
         }
       ]
     }
@@ -32,13 +59,13 @@
       "evidence": [
         {
           "source_system": "calendar",
-          "event_ref": "contact-C-01-invited-never-joins",
+          "event_ref": "contact-Sarah Chen-invited-never-joins",
           "timestamp": "2026-06-27T00:00:00Z",
           "summary": "Contact was invited to multiple meetings but attended none."
         },
         {
           "source_system": "email",
-          "event_ref": "contact-C-01-last-touch-decayed",
+          "event_ref": "contact-Sarah Chen-last-touch-decayed",
           "timestamp": "2026-06-27T00:00:00Z",
           "summary": "No recorded contact found for this role."
         }
@@ -46,17 +73,24 @@
     },
     {
       "role": "champion",
-      "state": "absent",
+      "state": "at_risk",
       "absence_patterns": [
-        "absent_entirely"
+        "engagement_declining",
+        "last_touch_decayed"
       ],
-      "confidence": 0.9,
+      "confidence": 0.8,
       "evidence": [
         {
-          "source_system": "crm",
-          "event_ref": "none",
+          "source_system": "transcript",
+          "event_ref": "contact-Marcus Webb-engagement-declining",
           "timestamp": "2026-06-27T00:00:00Z",
-          "summary": "No CRM role assigned and no behavioural match found in any source."
+          "summary": "Speaking share dropped from 48% to 10% across meetings."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "contact-Marcus Webb-last-touch-decayed",
+          "timestamp": "2026-06-18T14:00:00Z",
+          "summary": "Last contact was 8 days ago, beyond the 5-day threshold."
         }
       ]
     },
@@ -73,6 +107,53 @@
           "event_ref": "none",
           "timestamp": "2026-06-27T00:00:00Z",
           "summary": "No CRM role assigned and no behavioural match found in any source."
+        }
+      ]
+    }
+  ],
+  "llm_presence_findings": [
+    {
+      "role": "economic_buyer",
+      "state": "absent",
+      "absence_patterns": [
+        "invited_never_joins",
+        "last_touch_decayed"
+      ],
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source_system": "calendar",
+          "event_ref": "contact-Sarah Chen-economic_buyer",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "Was invited to three meetings (May 1, May 15, June 1) but attended none."
+        },
+        {
+          "source_system": "calendar",
+          "event_ref": "contact-Sarah Chen-economic_buyer",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "No meeting participation or emails involving this contact are recorded."
+        },
+        {
+          "source_system": "calendar",
+          "event_ref": "contact-Sarah Chen-economic_buyer",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "Last observed activity is the June 1 invite, which exceeds the 7-day economic buyer threshold."
+        }
+      ]
+    },
+    {
+      "role": "decision_maker",
+      "state": "absent",
+      "absence_patterns": [
+        "absent_entirely"
+      ],
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source_system": "crm",
+          "event_ref": "none",
+          "timestamp": "2026-06-27T00:00:00Z",
+          "summary": "No contact identified for this role in any source."
         }
       ]
     }

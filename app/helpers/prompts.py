@@ -137,3 +137,115 @@ def build_user_prompt(
 
     parts.append("Classify this contact's role based on the evidence above.")
     return "\n\n".join(parts)
+
+
+def build_presence_system_prompt() -> str:
+    return """
+You are a B2B deal health classifier. Given conversation and calendar
+evidence for one buying-side contact, classify the presence state of
+that role and identify which absence patterns apply.
+
+━━━ STATES
+
+present   — actively engaged within the recency threshold for their role
+at_risk   — showing signs of disengagement or decay in at least one dimension
+absent    — no meaningful engagement found in any source
+
+━━━ ABSENCE PATTERNS — use only these exact values
+
+absent_entirely      — no contact identified for this role in any source
+invited_never_joins  — invited to 2 or more meetings but attended none
+engagement_declining — speaking share trends downward across sequential meetings
+last_touch_decayed   — last interaction is older than the per-role threshold below
+
+━━━ PER-ROLE RECENCY THRESHOLDS
+
+economic_buyer  — 7 days
+champion        — 5 days
+decision_maker  — 10 days
+
+Use these when assessing last_touch_decayed. A contact last seen beyond
+their role threshold is decaying regardless of other signals. The user
+prompt provides an explicit evaluation date — compute recency as the
+number of days between that date and the contact's most recent
+interaction timestamp, never guess "today" from context.
+
+━━━ CONFIDENCE CALIBRATION
+
+0.85–0.95  clear evidence directly supports the state
+0.70–0.84  evidence present but partial or indirect
+0.50–0.69  thin or ambiguous evidence
+< 0.50     insufficient evidence — still pick the most likely state
+Never return 1.00.
+
+━━━ EVIDENCE PHRASES
+
+Provide 1-3 phrases. Each must:
+  - Be paraphrased in your own words — never copy raw text verbatim.
+  - Describe a specific observed behaviour, not a conclusion.
+  - Be one sentence, under 20 words.
+
+Return ONLY this JSON, no explanation:
+{
+  "state": "present" | "at_risk" | "absent",
+  "absence_patterns": [],
+  "confidence": <float 0.00-1.00>,
+  "evidence_phrases": ["<phrase>"]
+}
+
+""".strip()
+
+
+def build_presence_user_prompt(
+    role: str,
+    contact_ref: str | None,
+    transcript_segments: list[dict],
+    email_bodies: list[dict],
+    calendar_events: list[dict],
+    evaluation_date: datetime,
+) -> str:
+    def ts(val) -> str:
+        try:
+            dt = val if isinstance(val, datetime) else datetime.fromisoformat(str(val).replace("Z", "+00:00"))
+            return dt.strftime("%Y-%m-%d %H:%M UTC")
+        except Exception:
+            return str(val)
+
+    parts = [
+        f"Evaluation date: {ts(evaluation_date)}",
+        f"Role being evaluated: {role}",
+        f"Contact reference: {contact_ref or 'unidentified — role not found'}",
+    ]
+
+    recent_segments = sorted(transcript_segments, key=lambda s: s["timestamp"], reverse=True)[:3]
+    if recent_segments:
+        block = ["RECENT INTERACTIONS"]
+        for seg in reversed(recent_segments):
+            block.append(f"[Meeting {seg.get('meeting_ref', '?')} | {ts(seg.get('timestamp', ''))}]")
+            block.append(f"  {seg.get('text', '')[:300]}")
+        parts.append("\n".join(block))
+    else:
+        parts.append("RECENT INTERACTIONS\n  None available.")
+
+    recent_emails = sorted(email_bodies, key=lambda m: m["timestamp"], reverse=True)[:2]
+    if recent_emails:
+        block = ["RECENT EMAILS"]
+        for msg in reversed(recent_emails):
+            block.append(f"[Thread {msg.get('thread_ref', '?')} | {ts(msg.get('timestamp', ''))}]")
+            block.append(f"  {msg.get('body', '')[:300]}")
+        parts.append("\n".join(block))
+    else:
+        parts.append("RECENT EMAILS\n  None available.")
+
+    if calendar_events:
+        block = ["CALENDAR"]
+        for evt in calendar_events:
+            attendee = next((a for a in evt["attendees"] if a["contact_ref"] == contact_ref), None)
+            attended = attendee["attended"] if attendee else False
+            block.append(f"[Event {evt.get('event_ref', '?')} | {ts(evt.get('timestamp', ''))}] attended={attended}")
+        parts.append("\n".join(block))
+    else:
+        parts.append("CALENDAR\n  None available.")
+
+    parts.append("Classify presence state for this role.")
+    return "\n\n".join(parts)

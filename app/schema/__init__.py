@@ -7,7 +7,7 @@ from app.schema.enums import (
 )
 from app.schema.evidence import EvidenceEntry
 from app.schema.key_player import KeyPlayer
-from app.schema.llm import LLMClassificationResult
+from app.schema.llm import LLMClassificationResult, LLMPresenceResult
 from app.schema.presence import AbsenceCheckResult, PresenceFinding
 from app.schema.result import KPPResult
 
@@ -20,6 +20,7 @@ __all__ = [
     "EvidenceEntry",
     "KeyPlayer",
     "LLMClassificationResult",
+    "LLMPresenceResult",
     "AbsenceCheckResult",
     "PresenceFinding",
     "KPPResult",

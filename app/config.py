@@ -5,8 +5,10 @@ class Settings(BaseSettings):
     LLM_PROVIDER: str ="openai"
     LLM_MODEL: str
     LLM_API_KEY: str
-    LLM_MAX_TOKENS: int = 1000
+    LLM_MAX_TOKENS: int = 2000
     LLM_TEMPERATURE:int=0
+    LLM_PRESENCE_MODEL: str = "gpt-5-mini"
+    LLM_PRESENCE_ENABLED: bool = True
     MODEL_VERSION: str = "kpp-poc-0.1"
     DEBUG: bool = True
 

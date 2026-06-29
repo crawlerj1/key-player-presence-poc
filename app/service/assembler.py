@@ -2,14 +2,18 @@ from datetime import datetime
 
 from app.config import REQUIRED_ROLES, settings
 from app.logger import logger
-from app.schema import AbsenceCheckResult, EvidenceEntry, KeyPlayer, KPPResult, PresenceFinding
-from app.service.combiner import combine_absence_checks, compute_presence_confidence
+from app.schema import (AbsenceCheckResult, EvidenceEntry, KeyPlayer,
+                        KPPResult, LLMPresenceResult, PresenceFinding)
+from app.service.combiner import (combine_absence_checks,
+                                  compute_presence_confidence)
+from app.service.llm_presence import classify_presence
 
 
-def assemble_result(
+async def assemble_result(
     deal_id: str,
     key_players: list[KeyPlayer],
     absence_results: dict[str, AbsenceCheckResult],
+    role_evidence: dict[str, dict],
     evaluation_date: datetime,
 ) -> KPPResult:
     """
@@ -19,11 +23,16 @@ def assemble_result(
     """
     try:
         presence_findings: list[PresenceFinding] = []
+        llm_presence_findings: list[LLMPresenceResult] = []
 
         for role in REQUIRED_ROLES:
             checks = absence_results[role]
             state = combine_absence_checks(checks)
-            kp = next((k for k in key_players if k.role == role), None)
+            kp = None
+            for k in key_players:
+                if k.role == role:
+                    kp = k
+                    break
             kp_confidence = kp.confidence if kp else None
             confidence = compute_presence_confidence(checks, state, kp_confidence)
 
@@ -62,6 +71,31 @@ def assemble_result(
             if confidence < 0.70:
                 finding.evidence[0].summary = "[LOW CONFIDENCE] " + finding.evidence[0].summary
 
+            if settings.LLM_PRESENCE_ENABLED:
+                evidence_for_role = role_evidence[role]
+                llm_result = await classify_presence(
+                    role=role,
+                    contact_ref=kp.contact_ref if kp else None,
+                    transcript_segments=evidence_for_role["transcript_segments"],
+                    email_bodies=evidence_for_role["email_bodies"],
+                    calendar_events=evidence_for_role["calendar_events"],
+                    evaluation_date=evaluation_date,
+                )
+                if llm_result:
+                    llm_presence_findings.append(llm_result)
+
+                logger.info(
+                    {
+                        "msg": "presence: both paths complete",
+                        "data": {
+                            "role": role,
+                            "rules_state": state,
+                            "llm_state": llm_result.state if llm_result else None,
+                            "agreement": (llm_result.state == state) if llm_result else None,
+                        },
+                    }
+                )
+
             presence_findings.append(finding)
 
         return KPPResult(
@@ -71,6 +105,7 @@ def assemble_result(
             model_version=settings.MODEL_VERSION,
             key_players=key_players,
             presence_findings=presence_findings,
+            llm_presence_findings=llm_presence_findings,
         )
 
     except Exception as err:

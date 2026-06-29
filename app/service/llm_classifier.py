@@ -68,25 +68,39 @@ async def classify_contact(
         if result.confidence < 0.30:
             return None
 
-        if transcript_segments:
-            source_system = "transcript"
-            latest = max(transcript_segments, key=lambda s: s["timestamp"])
-            event_ref = latest["segment_ref"]
-            timestamp = latest["timestamp"]
-        else:
-            source_system = "email"
-            latest = max(email_bodies, key=lambda m: m["timestamp"])
-            event_ref = latest["message_ref"]
-            timestamp = latest["timestamp"]
+
+        evidence_pool = sorted(
+            [
+                ("transcript", seg["segment_ref"], seg["timestamp"], seg.get("text", ""))
+                for seg in transcript_segments
+            ]
+            + [
+                ("email", msg["message_ref"], msg["timestamp"], msg.get("body", ""))
+                for msg in email_bodies
+            ],
+            key=lambda item: item[2],
+        )
+
+        def _best_match(phrase: str) -> tuple[str, str, datetime]:
+            phrase_words = set(phrase.lower().split())
+            best_item = None
+            best_score = -1
+            for source_system, event_ref, timestamp, text in evidence_pool:
+                score = len(phrase_words & set(text.lower().split()))
+                if score > best_score:
+                    best_score = score
+                    best_item = (source_system, event_ref, timestamp)
+            return best_item
 
         evidence = [
             EvidenceEntry(
-                source_system=source_system,
-                event_ref=event_ref,
-                timestamp=timestamp,
+                source_system=match[0],
+                event_ref=match[1],
+                timestamp=match[2],
                 summary=phrase,
             )
             for phrase in result.evidence_phrases
+            for match in [_best_match(phrase)]
         ]
 
         return KeyPlayer(

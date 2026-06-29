@@ -1,7 +1,14 @@
 import json
+from datetime import datetime
 from pathlib import Path
 
 from app.logger import logger
+
+
+def _parse_timestamp(value):
+    if isinstance(value, datetime):
+        return value
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
 
 
 def _apply(record: dict, aliases: dict[str, str]) -> dict:
@@ -73,6 +80,7 @@ def _normalise_calendar(raw: dict) -> dict:
                 "datetime": "timestamp",
             },
         )
+        event["timestamp"] = _parse_timestamp(event["timestamp"])
 
         attendees = []
         for attendee in event.get("attendees", []):
@@ -123,6 +131,7 @@ def _normalise_emails(raw: dict) -> dict:
             )
             message["to_refs"] = _coerce_list(message.get("to_refs"))
             message["cc_refs"] = _coerce_list(message.get("cc_refs"))
+            message["timestamp"] = _parse_timestamp(message["timestamp"])
             messages.append(message)
         thread["messages"] = messages
 
@@ -144,6 +153,7 @@ def _normalise_transcripts(raw: dict) -> dict:
                 "date": "timestamp",
             },
         )
+        meeting["timestamp"] = _parse_timestamp(meeting["timestamp"])
 
         attendees = meeting.get("attendees", [])
         meeting["attendees"] = [

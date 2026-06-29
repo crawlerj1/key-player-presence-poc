@@ -81,13 +81,49 @@ async def run_pipeline(
                 inferred_players.append(kp)
 
         key_players = crm_players + inferred_players
+
+        logger.info(
+            {
+                "msg":"KEY PLAYER DATA FROM FIRST HALF",
+                "data":{
+                    "key_players":key_players
+                }
+            }
+        
+       )
         identified_roles = {kp.role for kp in key_players}
 
         absence_results = {}
+        role_evidence = {}
         for role in REQUIRED_ROLES:
-            contact_ref = next(
-                (kp.contact_ref for kp in key_players if kp.role == role), None
+            contact_ref = None
+            for kp in key_players:
+                if kp.role == role:
+                    contact_ref = kp.contact_ref
+                    break
+
+            logger.info(
+                {
+                    "msg": "pipeline: absence check contact_ref lookup",
+                    "data": {"role": role, "contact_ref": contact_ref},
+                }
             )
+
+            logger.info({
+                "msg":"Watch OUT the DATA Going in the absence",
+                "data":{
+                    "role":role,
+                    "contact_ref":contact_ref,
+                    "crm_contacts":input_bundle["crm"]["contacts"],
+                    "transcripts":input_bundle["calendar"]["events"],
+                    "email_threads":input_bundle["emails"]["threads"],
+                    "transcripts":input_bundle["transcripts"]["meetings"],
+                   "identified_roles":identified_roles,
+                    "evaluation_date":evaluation_date,
+                }
+
+                })
+
             absence_results[role] = run_absence_checks(
                 role=role,
                 contact_ref=contact_ref,
@@ -99,8 +135,50 @@ async def run_pipeline(
                 evaluation_date=evaluation_date,
             )
 
+            if contact_ref is None:
+                role_evidence[role] = {
+                    "transcript_segments": [],
+                    "email_bodies": [],
+                    "calendar_events": [],
+                }
+            else:
+                transcript_segments = []
 
-        return assemble_result(deal_id, key_players, absence_results, evaluation_date)
+                for meeting in input_bundle["transcripts"]["meetings"]:
+                    for segment in meeting["segments"]:
+                        if segment["speaker_ref"] == contact_ref:
+                            segment_data = segment.copy()
+                            segment_data["meeting_ref"] = meeting["meeting_ref"]
+                            segment_data["timestamp"] = meeting["timestamp"]
+                            transcript_segments.append(segment_data)
+
+
+                email_bodies = []
+
+                for thread in input_bundle["emails"]["threads"]:
+                    for message in thread["messages"]:
+                        if message["sender_ref"] == contact_ref:
+                            message_data = message.copy()
+                            message_data["thread_ref"] = thread["thread_ref"]
+                            email_bodies.append(message_data)
+
+
+                calendar_events = []
+
+                for event in input_bundle["calendar"]["events"]:
+                    for attendee in event["attendees"]:
+                        if attendee["contact_ref"] == contact_ref:
+                            calendar_events.append(event)
+                            break
+
+
+                role_evidence[role] = {
+                    "transcript_segments": transcript_segments,
+                    "email_bodies": email_bodies,
+                    "calendar_events": calendar_events,
+                }
+
+        return await assemble_result(deal_id, key_players, absence_results, role_evidence, evaluation_date)
 
     except Exception as err:
         logger.error(

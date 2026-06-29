@@ -2,18 +2,23 @@
   "deal_id": "DEAL-001",
   "contacts": [
     {
-      "contact_ref": "C-01",
-      "email": "alice@buyer.com",
+      "contact_ref": "Sarah Chen",
+      "email": "sarah.chen@novatech.com",
       "role": "economic_buyer"
     },
     {
-      "contact_ref": "C-02",
-      "email": "bob@buyer.com",
+      "contact_ref": "Marcus Webb",
+      "email": "marcus.webb@novatech.com",
       "role": null
     },
     {
-      "contact_ref": "C-03",
-      "email": "carol@buyer.com",
+      "contact_ref": "Priya Nair",
+      "email": "priya.nair@novatech.com",
+      "role": null
+    },
+    {
+      "contact_ref": "Daniel Rosenthal",
+      "email": "daniel.rosenthal@novatech.com",
       "role": null
     }
   ]

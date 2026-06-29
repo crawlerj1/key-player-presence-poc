@@ -6,26 +6,39 @@
         {
           "message_ref": "MSG-001",
           "timestamp": "2026-05-02T09:00:00Z",
-          "sender_ref": "C-02",
-          "to_refs": ["C-04"],
-          "cc_refs": ["C-03"],
-          "body": "Thanks for the call. I'll pull together our internal org chart so you know who else is involved on our side."
+          "sender_ref": "Marcus Webb",
+          "to_refs": ["seller"],
+          "cc_refs": ["Priya Nair"],
+          "body": "Thanks for the call yesterday. I'll pull together our internal org chart so you have a clearer picture of who else is involved on our side. Give me a day or two."
         },
         {
           "message_ref": "MSG-002",
           "timestamp": "2026-05-03T11:30:00Z",
-          "sender_ref": "C-02",
-          "to_refs": ["C-04"],
-          "cc_refs": ["C-03"],
-          "body": "Here is the org chart as promised, plus an intro to our finance lead so you can get budget questions answered directly."
+          "sender_ref": "Marcus Webb",
+          "to_refs": ["seller"],
+          "cc_refs": ["Priya Nair"],
+          "body": "Here is the org chart as promised. Also looping in our finance lead directly — he can answer budget questions better than I can. His calendar is usually tight so I already flagged it to him."
         },
         {
           "message_ref": "MSG-003",
           "timestamp": "2026-06-18T14:00:00Z",
-          "sender_ref": "C-02",
-          "to_refs": ["C-04"],
-          "cc_refs": ["C-03"],
-          "body": "Following up after our last sync, sending over the updated rollout timeline we discussed."
+          "sender_ref": "Marcus Webb",
+          "to_refs": ["seller"],
+          "cc_refs": ["Priya Nair"],
+          "body": "Following up after our last sync. Attaching the updated rollout timeline we discussed. Let me know if you need anything else before we loop in the wider team."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-002",
+      "messages": [
+        {
+          "message_ref": "MSG-004",
+          "timestamp": "2026-05-01T16:45:00Z",
+          "sender_ref": "Daniel Rosenthal",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "Good to meet you earlier. There are a few internal steps we typically go through before committing to something like this. I can try to find out more about where things stand on our end and get back to you."
         }
       ]
     }

@@ -1,0 +1,20 @@
+{
+  "deal_id": "DEAL-201",
+  "contacts": [
+    {
+      "contact_ref": "Renata Oduya",
+      "email": "renata.oduya@klarvex.io",
+      "role": "economic_buyer"
+    },
+    {
+      "contact_ref": "Tobias Lindqvist",
+      "email": "tobias.lindqvist@klarvex.io",
+      "role": null
+    },
+    {
+      "contact_ref": "Priya Ramaswamy",
+      "email": "priya.ramaswamy@klarvex.io",
+      "role": null
+    }
+  ]
+}

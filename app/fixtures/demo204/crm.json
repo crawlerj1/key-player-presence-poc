@@ -1,0 +1,15 @@
+{
+  "deal_id": "DEAL-204",
+  "contacts": [
+    {
+      "contact_ref": "Dimitri Kovalenko",
+      "email": "dimitri.kovalenko@vantressco.com",
+      "role": null
+    },
+    {
+      "contact_ref": "Ayesha Farooqi",
+      "email": "ayesha.farooqi@vantressco.com",
+      "role": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "deal_id": "DEAL-202",
+  "contacts": [
+    {
+      "contact_ref": "Marcus Ferreira",
+      "email": "marcus.ferreira@noltgroup.com",
+      "role": null
+    },
+    {
+      "contact_ref": "Dr. Wendell Ashworth",
+      "email": "wendell.ashworth@noltgroup.com",
+      "role": null
+    },
+    {
+      "contact_ref": "Greta Fenwick",
+      "email": "greta.fenwick@noltgroup.com",
+      "role": null
+    }
+  ]
+}

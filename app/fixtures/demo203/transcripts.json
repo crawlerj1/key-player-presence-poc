@@ -1,0 +1,117 @@
+{
+  "meetings": [
+    {
+      "meeting_ref": "MTG-203A",
+      "timestamp": "2026-04-10T10:00:00Z",
+      "attendees": ["Helena Brandt", "Felix Onyango", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-203A1",
+          "speaker_ref": "Helena Brandt",
+          "text": "yeah i'm pretty bought in already, this solves the exact reporting headache we've had since the reorg, let's keep moving.",
+          "duration_seconds": 180
+        },
+        {
+          "segment_ref": "SEG-203A2",
+          "speaker_ref": "seller",
+          "text": "great to hear, glad it's landing well.",
+          "duration_seconds": 60
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-203B",
+      "timestamp": "2026-04-28T10:00:00Z",
+      "attendees": ["Helena Brandt", "Felix Onyango", "Naledi Khumalo", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-203B1",
+          "speaker_ref": "Helena Brandt",
+          "text": "still good from my side, budget's not a blocker, just want the technical review wrapped up.",
+          "duration_seconds": 90
+        },
+        {
+          "segment_ref": "SEG-203B2",
+          "speaker_ref": "Felix Onyango",
+          "text": "naledi's going to lead that review, she knows our stack better than anyone.",
+          "duration_seconds": 50
+        },
+        {
+          "segment_ref": "SEG-203B3",
+          "speaker_ref": "seller",
+          "text": "sounds good, let's get that scheduled.",
+          "duration_seconds": 40
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-203C",
+      "timestamp": "2026-05-12T10:00:00Z",
+      "attendees": ["Helena Brandt", "Felix Onyango", "Naledi Khumalo", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-203C1",
+          "speaker_ref": "Naledi Khumalo",
+          "text": "okay so walking through our approval chain - technical review is me, that feeds into felix who owns the vendor relationship, and then it goes to helena for final budget signoff, that's the full path, nothing above her on this.",
+          "duration_seconds": 110
+        },
+        {
+          "segment_ref": "SEG-203C2",
+          "speaker_ref": "Felix Onyango",
+          "text": "yep that's right, and i'll keep pushing things along in between.",
+          "duration_seconds": 30
+        },
+        {
+          "segment_ref": "SEG-203C3",
+          "speaker_ref": "Helena Brandt",
+          "text": "mhm, sounds right, sorry i've got another call starting, catch up after.",
+          "duration_seconds": 20
+        },
+        {
+          "segment_ref": "SEG-203C4",
+          "speaker_ref": "seller",
+          "text": "no worries, thanks for the time helena, talk soon everyone.",
+          "duration_seconds": 80
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-203D",
+      "timestamp": "2026-06-05T10:00:00Z",
+      "attendees": ["Felix Onyango", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-203D1",
+          "speaker_ref": "Felix Onyango",
+          "text": "helena couldn't make it, she's been heads down on the board deck, but nothing's changed on our end, still moving forward.",
+          "duration_seconds": 55
+        },
+        {
+          "segment_ref": "SEG-203D2",
+          "speaker_ref": "seller",
+          "text": "understood, thanks for the update.",
+          "duration_seconds": 20
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-203E",
+      "timestamp": "2026-06-19T10:00:00Z",
+      "attendees": ["Felix Onyango", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-203E1",
+          "speaker_ref": "Felix Onyango",
+          "text": "still haven't managed to grab time with helena directly but i'll keep nudging, everything else is on track from my side.",
+          "duration_seconds": 60
+        },
+        {
+          "segment_ref": "SEG-203E2",
+          "speaker_ref": "seller",
+          "text": "appreciate it, let's regroup next week.",
+          "duration_seconds": 25
+        }
+      ]
+    }
+  ]
+}

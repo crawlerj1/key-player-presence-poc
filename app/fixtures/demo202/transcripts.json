@@ -1,0 +1,49 @@
+{
+  "meetings": [
+    {
+      "meeting_ref": "MTG-202B",
+      "timestamp": "2026-05-20T14:00:00Z",
+      "attendees": ["Marcus Ferreira", "Dr. Wendell Ashworth", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-202B1",
+          "speaker_ref": "Marcus Ferreira",
+          "text": "wendell's just sitting in on this one, he won't say much, he's mostly here to rubber stamp whatever i decide honestly.",
+          "duration_seconds": 30
+        },
+        {
+          "segment_ref": "SEG-202B2",
+          "speaker_ref": "seller",
+          "text": "no worries, happy to have him here either way.",
+          "duration_seconds": 15
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-202A",
+      "timestamp": "2026-04-22T09:30:00Z",
+      "attendees": ["Marcus Ferreira", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-202A1",
+          "speaker_ref": "Marcus Ferreira",
+          "text": "yeah let's get going, i think this is the right fit for our team.",
+          "duration_seconds": 45
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-202C",
+      "timestamp": "2026-06-10T11:00:00Z",
+      "attendees": ["Marcus Ferreira", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-202C1",
+          "speaker_ref": "Marcus Ferreira",
+          "text": "sent over the timeline doc this morning, should be in your inbox, let me know if anything's off.",
+          "duration_seconds": 25
+        }
+      ]
+    }
+  ]
+}

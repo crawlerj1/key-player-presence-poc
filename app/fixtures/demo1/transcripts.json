@@ -2,13 +2,13 @@
   "meetings": [
     {
       "meeting_ref": "MTG-001",
-      "timestamp": "2026-05-01T10:00:00Z",
-      "attendees": ["Marcus Webb", "Daniel Rosenthal", "seller"],
+      "timestamp": "2026-06-28T10:00:00Z",
+      "attendees": ["Marcus Webb", "Sarah Chen", "Daniel Rosenthal", "seller"],
       "segments": [
         {
           "segment_ref": "SEG-001",
-          "speaker_ref": "Marcus Webb",
-          "text": "We've been looking at solutions in this space for a while. I think this genuinely solves the problem we have. Let me get the right people involved internally — I know who needs to be in the room and I can make that happen.",
+          "speaker_ref": "Sarah Chen",
+          "text": "give me how much it will cost over the yearly usage.",
           "duration_seconds": 240
         },
         {

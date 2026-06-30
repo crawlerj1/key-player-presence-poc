@@ -1,0 +1,51 @@
+{
+  "threads": [
+    {
+      "thread_ref": "THR-205A",
+      "messages": [
+        {
+          "message_ref": "MSG-205A1",
+          "timestamp": "2026-04-19T08:00:00Z",
+          "sender_ref": "Isabela Cardoso",
+          "to_refs": ["seller"],
+          "cc_refs": ["Soren Vikander"],
+          "body": "confirming i hold the budget for this on our side, happy to move forward once the team's aligned on scope."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-205B",
+      "messages": [
+        {
+          "message_ref": "MSG-205B1",
+          "timestamp": "2026-05-10T09:30:00Z",
+          "sender_ref": "Owen Mackey",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "hey, sent the contract draft over to legal this morning, figured i'd get the ball rolling so we're not waiting around."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-205C",
+      "messages": [
+        {
+          "message_ref": "MSG-205C1",
+          "timestamp": "2026-04-19T08:30:00Z",
+          "sender_ref": "Soren Vikander",
+          "to_refs": ["seller"],
+          "cc_refs": ["Lucia Petrova", "Tariq Benali"],
+          "body": "looping in lucia from procurement here too, she'll want visibility even though she won't be hands on."
+        },
+        {
+          "message_ref": "MSG-205C2",
+          "timestamp": "2026-05-09T14:00:00Z",
+          "sender_ref": "Soren Vikander",
+          "to_refs": ["seller"],
+          "cc_refs": ["Lucia Petrova"],
+          "body": "good session today, keeping lucia posted as usual, nothing needed from her yet."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "events": [
+    {
+      "event_ref": "EVT-201C",
+      "timestamp": "2026-06-02T15:00:00Z",
+      "organizer_ref": "Renata Oduya",
+      "attendees": [
+        { "contact_ref": "Renata Oduya", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tobias Lindqvist", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-201A",
+      "timestamp": "2026-04-14T13:00:00Z",
+      "organizer_ref": "Renata Oduya",
+      "attendees": [
+        { "contact_ref": "Renata Oduya", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tobias Lindqvist", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Priya Ramaswamy", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-201D",
+      "timestamp": "2026-06-18T16:30:00Z",
+      "organizer_ref": "Tobias Lindqvist",
+      "attendees": [
+        { "contact_ref": "Renata Oduya", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tobias Lindqvist", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-201B",
+      "timestamp": "2026-05-06T10:00:00Z",
+      "organizer_ref": "Renata Oduya",
+      "attendees": [
+        { "contact_ref": "Renata Oduya", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tobias Lindqvist", "rsvp_status": "accepted", "attended": true }
+      ]
+    }
+  ]
+}

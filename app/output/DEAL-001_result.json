@@ -1,21 +1,27 @@
 {
   "deal_id": "DEAL-001",
   "detector": "key_player_presence",
-  "generated_at": "2026-06-29T00:00:00Z",
+  "generated_at": "2026-06-30T06:17:53.244520Z",
   "model_version": "kpp-poc-0.1",
   "key_players": [
     {
       "role": "economic_buyer",
       "contact_ref": "Sarah Chen",
-      "role_source": "crm",
-      "confidence": 0.98,
-      "budget_authority_known": true,
+      "role_source": "inferred",
+      "confidence": 0.52,
+      "budget_authority_known": false,
       "evidence": [
         {
-          "source_system": "crm",
-          "event_ref": "crm-contact-Sarah Chen",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "Contact is assigned the economic_buyer role in the CRM."
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "[LOW CONFIDENCE] Asked for a yearly usage cost view during the meeting."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Focused specifically on total annual spend rather than product details."
         }
       ]
     },
@@ -23,26 +29,53 @@
       "role": "champion",
       "contact_ref": "Marcus Webb",
       "role_source": "inferred",
-      "confidence": 0.88,
+      "confidence": 0.9,
       "budget_authority_known": false,
       "evidence": [
         {
           "source_system": "transcript",
           "event_ref": "SEG-009",
           "timestamp": "2026-05-15T10:00:00Z",
-          "summary": "Said the spend must ultimately go through Sarah and offered to build the internal case."
+          "summary": "Said the purchase must ultimately go through Sarah because it affects her budget."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "MSG-001",
+          "timestamp": "2026-05-02T09:00:00Z",
+          "summary": "Promised and then delivered the internal org chart within days."
         },
         {
           "source_system": "transcript",
           "event_ref": "SEG-005",
           "timestamp": "2026-05-15T10:00:00Z",
-          "summary": "Sent the org chart promptly and introduced finance after promising to do so."
-        },
+          "summary": "Made a direct intro to finance and pre-alerted them to help progress discussions."
+        }
+      ]
+    },
+    {
+      "role": "decision_maker",
+      "contact_ref": "Daniel Rosenthal",
+      "role_source": "inferred",
+      "confidence": 0.52,
+      "budget_authority_known": false,
+      "evidence": [
         {
           "source_system": "email",
-          "event_ref": "MSG-003",
-          "timestamp": "2026-06-18T14:00:00Z",
-          "summary": "Proactively shared an updated rollout timeline and kept stakeholders informed."
+          "event_ref": "MSG-004",
+          "timestamp": "2026-05-01T16:45:00Z",
+          "summary": "[LOW CONFIDENCE] Mentioned internal checks needed before proceeding on their side."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Described approval as involving several stakeholders but lacked exact process details."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Offered to investigate the internal process and report back."
         }
       ]
     }
@@ -50,24 +83,21 @@
   "presence_findings": [
     {
       "role": "economic_buyer",
-      "state": "at_risk",
-      "absence_patterns": [
-        "invited_never_joins",
-        "last_touch_decayed"
-      ],
-      "confidence": 0.8,
+      "state": "present",
+      "absence_patterns": [],
+      "confidence": 0.52,
       "evidence": [
         {
-          "source_system": "calendar",
-          "event_ref": "contact-Sarah Chen-invited-never-joins",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "Contact was invited to multiple meetings but attended none."
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "[LOW CONFIDENCE] Asked for a yearly usage cost view during the meeting."
         },
         {
-          "source_system": "email",
-          "event_ref": "contact-Sarah Chen-last-touch-decayed",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "No recorded contact found for this role."
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Focused specifically on total annual spend rather than product details."
         }
       ]
     },
@@ -75,38 +105,41 @@
       "role": "champion",
       "state": "at_risk",
       "absence_patterns": [
-        "engagement_declining",
-        "last_touch_decayed"
+        "engagement_declining"
       ],
-      "confidence": 0.8,
+      "confidence": 0.75,
       "evidence": [
         {
           "source_system": "transcript",
           "event_ref": "contact-Marcus Webb-engagement-declining",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "Speaking share dropped from 48% to 10% across meetings."
-        },
-        {
-          "source_system": "email",
-          "event_ref": "contact-Marcus Webb-last-touch-decayed",
-          "timestamp": "2026-06-18T14:00:00Z",
-          "summary": "Last contact was 10 days ago, beyond the 5-day threshold."
+          "timestamp": "2026-06-30T06:17:53.244520Z",
+          "summary": "Speaking share dropped from 66% to 0% across meetings."
         }
       ]
     },
     {
       "role": "decision_maker",
-      "state": "absent",
-      "absence_patterns": [
-        "absent_entirely"
-      ],
-      "confidence": 0.9,
+      "state": "present",
+      "absence_patterns": [],
+      "confidence": 0.52,
       "evidence": [
         {
-          "source_system": "crm",
-          "event_ref": "none",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "No CRM role assigned and no behavioural match found in any source."
+          "source_system": "email",
+          "event_ref": "MSG-004",
+          "timestamp": "2026-05-01T16:45:00Z",
+          "summary": "[LOW CONFIDENCE] Mentioned internal checks needed before proceeding on their side."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Described approval as involving several stakeholders but lacked exact process details."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Offered to investigate the internal process and report back."
         }
       ]
     }
@@ -114,74 +147,79 @@
   "llm_presence_findings": [
     {
       "role": "economic_buyer",
-      "state": "absent",
-      "absence_patterns": [
-        "invited_never_joins",
-        "last_touch_decayed"
-      ],
-      "confidence": 0.88,
+      "state": "present",
+      "absence_patterns": [],
+      "confidence": 0.9,
       "evidence": [
         {
-          "source_system": "calendar",
-          "event_ref": "contact-Sarah Chen-economic_buyer",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "Invited to three meetings (May 1, May 15, June 1) and attended none."
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Requested pricing for annual usage during the 2026-06-28 meeting."
         },
         {
-          "source_system": "calendar",
-          "event_ref": "contact-Sarah Chen-economic_buyer",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "No recorded emails or other interactions for this contact in the data."
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Marked as an attendee for the 2026-06-28 calendar event."
         },
         {
-          "source_system": "calendar",
-          "event_ref": "contact-Sarah Chen-economic_buyer",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "Last recorded activity is the June 1 invite, 28 days before the evaluation date."
+          "source_system": "transcript",
+          "event_ref": "SEG-001",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Invited to two earlier events (2026-06-01, 2026-05-15) but did not attend those."
         }
       ]
     },
     {
       "role": "champion",
-      "state": "at_risk",
-      "absence_patterns": [
-        "last_touch_decayed"
-      ],
-      "confidence": 0.78,
+      "state": "present",
+      "absence_patterns": [],
+      "confidence": 0.9,
       "evidence": [
         {
           "source_system": "transcript",
           "event_ref": "SEG-010",
           "timestamp": "2026-06-01T10:00:00Z",
-          "summary": "He sent a follow-up email with an updated rollout timeline on 2026-06-18."
+          "summary": "Attended the meeting on 2026-06-28."
         },
         {
           "source_system": "transcript",
           "event_ref": "SEG-010",
           "timestamp": "2026-06-01T10:00:00Z",
-          "summary": "He attended three meetings, most recently joining on 2026-06-01."
+          "summary": "Sent a follow-up email on 2026-06-18 with an updated rollout timeline."
         },
         {
           "source_system": "transcript",
           "event_ref": "SEG-010",
           "timestamp": "2026-06-01T10:00:00Z",
-          "summary": "No recorded interaction from him since 2026-06-18."
+          "summary": "Shared the org chart and looped in the finance lead on 2026-05-03."
         }
       ]
     },
     {
       "role": "decision_maker",
-      "state": "absent",
-      "absence_patterns": [
-        "absent_entirely"
-      ],
+      "state": "present",
+      "absence_patterns": [],
       "confidence": 0.9,
       "evidence": [
         {
-          "source_system": "crm",
-          "event_ref": "none",
-          "timestamp": "2026-06-29T00:00:00Z",
-          "summary": "No contact identified for this role in any source."
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Recorded as attending the 2026-06-28 meeting."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Recorded as not attending the 2026-06-01 meeting."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-002",
+          "timestamp": "2026-06-28T10:00:00Z",
+          "summary": "Sent a 2026-05-01 email offering to investigate internal steps and follow up."
         }
       ]
     }

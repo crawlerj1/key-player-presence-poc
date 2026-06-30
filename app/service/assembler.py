@@ -36,18 +36,19 @@ async def assemble_result(
             kp_confidence = kp.confidence if kp else None
             confidence = compute_presence_confidence(checks, state, kp_confidence)
 
-            evidence = (
-                list(checks.evidence_refs)
-                if checks.evidence_refs
-                else [
+            if checks.evidence_refs:
+                evidence = list(checks.evidence_refs)
+            elif state == "present" and kp is not None:
+                evidence = list(kp.evidence)
+            else:
+                evidence = [
                     EvidenceEntry(
                         source_system="crm",
                         event_ref="none",
                         timestamp=evaluation_date,
-                        summary="No evidence found for this role.",
+                        summary="No CRM role assigned and no behavioural match found in any source.",
                     )
                 ]
-            )
 
             firing_patterns = [
                 pattern
@@ -69,7 +70,8 @@ async def assemble_result(
             )
 
             if confidence < 0.70:
-                finding.evidence[0].summary = "[LOW CONFIDENCE] " + finding.evidence[0].summary
+                for entry in finding.evidence:
+                    entry.summary = "[LOW CONFIDENCE] " + entry.summary
 
             if settings.LLM_PRESENCE_ENABLED:
                 evidence_for_role = role_evidence[role]

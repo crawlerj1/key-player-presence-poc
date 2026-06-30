@@ -1,0 +1,92 @@
+{
+  "meetings": [
+    {
+      "meeting_ref": "MTG-201C",
+      "timestamp": "2026-06-02T15:00:00Z",
+      "attendees": ["Renata Oduya", "Tobias Lindqvist", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-201C1",
+          "speaker_ref": "Renata Oduya",
+          "text": "so just so we're all clear on the path here - legal does the redline first, then it loops back to me, i'm the one who actually signs, and then procurement logs the PO afterward, that's basically it, there's no committee or anything above me on this one.",
+          "duration_seconds": 95
+        },
+        {
+          "segment_ref": "SEG-201C2",
+          "speaker_ref": "Tobias Lindqvist",
+          "text": "yeah and i can chase legal on our end if it stalls, i've got a direct line to our counsel.",
+          "duration_seconds": 40
+        },
+        {
+          "segment_ref": "SEG-201C3",
+          "speaker_ref": "seller",
+          "text": "perfect, that's really helpful, thank you both.",
+          "duration_seconds": 20
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-201A",
+      "timestamp": "2026-04-14T13:00:00Z",
+      "attendees": ["Renata Oduya", "Tobias Lindqvist", "Priya Ramaswamy", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-201A1",
+          "speaker_ref": "Renata Oduya",
+          "text": "yeah this looks like it solves the reporting gap we've had since q1, i think we move forward.",
+          "duration_seconds": 60
+        },
+        {
+          "segment_ref": "SEG-201A2",
+          "speaker_ref": "Tobias Lindqvist",
+          "text": "i'll get the security review kicked off this week so it's not a blocker later.",
+          "duration_seconds": 35
+        },
+        {
+          "segment_ref": "SEG-201A3",
+          "speaker_ref": "Priya Ramaswamy",
+          "text": "cool, yeah sounds good, i'm mostly just here to listen in for now.",
+          "duration_seconds": 18
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-201D",
+      "timestamp": "2026-06-18T16:30:00Z",
+      "attendees": ["Renata Oduya", "Tobias Lindqvist", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-201D1",
+          "speaker_ref": "Tobias Lindqvist",
+          "text": "got the rollout plan over to renata already, figured better to send it before this call so she's not seeing it cold.",
+          "duration_seconds": 30
+        },
+        {
+          "segment_ref": "SEG-201D2",
+          "speaker_ref": "Renata Oduya",
+          "text": "yep got it, looks fine, i'll sign once the redline's back.",
+          "duration_seconds": 25
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-201B",
+      "timestamp": "2026-05-06T10:00:00Z",
+      "attendees": ["Renata Oduya", "Tobias Lindqvist", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-201B1",
+          "speaker_ref": "Renata Oduya",
+          "text": "right so to recap - legal first, then me, then procurement just files it, nobody else needs to weigh in, i checked with our CFO last week and she's fine with me owning this end to end.",
+          "duration_seconds": 70
+        },
+        {
+          "segment_ref": "SEG-201B2",
+          "speaker_ref": "Tobias Lindqvist",
+          "text": "makes sense, i'll keep pushing on the technical side then.",
+          "duration_seconds": 20
+        }
+      ]
+    }
+  ]
+}

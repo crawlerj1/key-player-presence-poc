@@ -1,0 +1,20 @@
+{
+  "deal_id": "DEAL-203",
+  "contacts": [
+    {
+      "contact_ref": "Helena Brandt",
+      "email": "helena.brandt@oristelco.com",
+      "role": "economic_buyer"
+    },
+    {
+      "contact_ref": "Felix Onyango",
+      "email": "felix.onyango@oristelco.com",
+      "role": null
+    },
+    {
+      "contact_ref": "Naledi Khumalo",
+      "email": "naledi.khumalo@oristelco.com",
+      "role": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "event_ref": "EVT-205C",
+      "timestamp": "2026-06-01T09:00:00Z",
+      "organizer_ref": "Soren Vikander",
+      "attendees": [
+        { "contact_ref": "Soren Vikander", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tariq Benali", "rsvp_status": "declined", "attended": false },
+        { "contact_ref": "Renske Bakker", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-205A",
+      "timestamp": "2026-04-18T13:00:00Z",
+      "organizer_ref": "Soren Vikander",
+      "attendees": [
+        { "contact_ref": "Soren Vikander", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Isabela Cardoso", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tariq Benali", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-205D",
+      "timestamp": "2026-06-15T10:00:00Z",
+      "organizer_ref": "Soren Vikander",
+      "attendees": [
+        { "contact_ref": "Soren Vikander", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tariq Benali", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-205B",
+      "timestamp": "2026-05-09T13:00:00Z",
+      "organizer_ref": "Soren Vikander",
+      "attendees": [
+        { "contact_ref": "Soren Vikander", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Tariq Benali", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Renske Bakker", "rsvp_status": "accepted", "attended": true }
+      ]
+    }
+  ]
+}

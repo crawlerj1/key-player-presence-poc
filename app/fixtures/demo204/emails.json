@@ -1,0 +1,38 @@
+{
+  "threads": [
+    {
+      "thread_ref": "THR-204A",
+      "messages": [
+        {
+          "message_ref": "MSG-204A1",
+          "timestamp": "2026-04-21T09:00:00Z",
+          "sender_ref": "Dimitri Kovalenko",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "as discussed, sending over the data export sample we talked about so your team can sanity check the format before we go further."
+        },
+        {
+          "message_ref": "MSG-204A2",
+          "timestamp": "2026-06-10T15:30:00Z",
+          "sender_ref": "Dimitri Kovalenko",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "still need to double check with our infra team on the last step of getting this approved internally, will circle back once i know more, the rest i'm fairly confident about."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-204B",
+      "messages": [
+        {
+          "message_ref": "MSG-204B1",
+          "timestamp": "2026-05-19T10:20:00Z",
+          "sender_ref": "Ayesha Farooqi",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "great call today! really excited about where this is headed, love the energy on your team too."
+        }
+      ]
+    }
+  ]
+}

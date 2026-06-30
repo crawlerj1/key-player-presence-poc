@@ -1,0 +1,98 @@
+{
+  "meetings": [
+    {
+      "meeting_ref": "MTG-205C",
+      "timestamp": "2026-06-01T09:00:00Z",
+      "attendees": ["Soren Vikander", "Renske Bakker", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-205C1",
+          "speaker_ref": "Renske Bakker",
+          "text": "oh man traffic was insane this morning, anyway, did anyone catch the game last night?",
+          "duration_seconds": 25
+        },
+        {
+          "segment_ref": "SEG-205C2",
+          "speaker_ref": "Soren Vikander",
+          "text": "haha no missed it, anyway shall we get started, i'll share my screen.",
+          "duration_seconds": 20
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-205A",
+      "timestamp": "2026-04-18T13:00:00Z",
+      "attendees": ["Soren Vikander", "Isabela Cardoso", "Tariq Benali", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-205A1",
+          "speaker_ref": "Tariq Benali",
+          "text": "so walking through it - i do the technical review first, then it goes to soren for the relationship sign off, then isabela does final budget approval, three steps, that's the whole chain on our end.",
+          "duration_seconds": 100
+        },
+        {
+          "segment_ref": "SEG-205A2",
+          "speaker_ref": "Soren Vikander",
+          "text": "yep that's accurate, i'll keep things moving in between those steps.",
+          "duration_seconds": 30
+        },
+        {
+          "segment_ref": "SEG-205A3",
+          "speaker_ref": "Isabela Cardoso",
+          "text": "sounds right to me, budget's not an issue once tariq signs off technically.",
+          "duration_seconds": 35
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-205D",
+      "timestamp": "2026-06-15T10:00:00Z",
+      "attendees": ["Soren Vikander", "Tariq Benali", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-205D1",
+          "speaker_ref": "Tariq Benali",
+          "text": "technical review's done on my end, no blockers, passing it to soren now like we said.",
+          "duration_seconds": 45
+        },
+        {
+          "segment_ref": "SEG-205D2",
+          "speaker_ref": "Soren Vikander",
+          "text": "got it, i'll take it from here, thanks tariq.",
+          "duration_seconds": 20
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-205B",
+      "timestamp": "2026-05-09T13:00:00Z",
+      "attendees": ["Soren Vikander", "Tariq Benali", "Renske Bakker", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-205B1",
+          "speaker_ref": "Soren Vikander",
+          "text": "sent over the updated security doc yesterday like i promised, also booked us time with their infra lead for next week.",
+          "duration_seconds": 60
+        },
+        {
+          "segment_ref": "SEG-205B2",
+          "speaker_ref": "Tariq Benali",
+          "text": "yeah saw that, looks good, i'll review the technical pieces before next week's call.",
+          "duration_seconds": 40
+        },
+        {
+          "segment_ref": "SEG-205B3",
+          "speaker_ref": "Renske Bakker",
+          "text": "sorry, quick one, is parking validated for visitors at your office? totally unrelated i know.",
+          "duration_seconds": 15
+        },
+        {
+          "segment_ref": "SEG-205B4",
+          "speaker_ref": "seller",
+          "text": "ha, good question, let me check and get back to you.",
+          "duration_seconds": 15
+        }
+      ]
+    }
+  ]
+}

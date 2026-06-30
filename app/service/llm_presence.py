@@ -2,7 +2,8 @@ from datetime import datetime
 
 from app.config import settings
 from app.helpers.baseService import BaseService
-from app.helpers.prompts import (build_presence_system_prompt,
+from app.helpers.prompts import (build_presence_calendar_lines,
+                                 build_presence_system_prompt,
                                  build_presence_user_prompt)
 from app.logger import logger
 from app.schema import AbsencePatternEnum, EvidenceEntry, LLMPresenceResult
@@ -39,6 +40,18 @@ async def classify_presence(
         system_prompt = build_presence_system_prompt()
         user_prompt = build_presence_user_prompt(
             role, contact_ref, transcript_segments, email_bodies, calendar_events, evaluation_date
+        )
+
+        calendar_block_lines = build_presence_calendar_lines(contact_ref, calendar_events)
+        logger.debug(
+            {
+                "msg": "llm_presence: calendar evidence sent",
+                "data": {
+                    "contact_ref": contact_ref,
+                    "role": role,
+                    "calendar_lines": calendar_block_lines,
+                },
+            }
         )
 
         raw: LLMPresenceResultRaw | None = await BaseService.agno_llm_caller(

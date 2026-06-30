@@ -1,0 +1,46 @@
+{
+  "threads": [
+    {
+      "thread_ref": "THR-201A",
+      "messages": [
+        {
+          "message_ref": "MSG-201A1",
+          "timestamp": "2026-04-15T09:20:00Z",
+          "sender_ref": "Renata Oduya",
+          "to_refs": ["seller"],
+          "cc_refs": ["Tobias Lindqvist"],
+          "body": "thanks for walking us through pricing yesterday. i own the budget on this so once legal's done with the redline i can sign off myself, no need to loop in finance separately."
+        },
+        {
+          "message_ref": "MSG-201A2",
+          "timestamp": "2026-05-07T11:05:00Z",
+          "sender_ref": "Renata Oduya",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "quick recap from today - legal reviews the MSA first, then it comes back to me for final signoff, then procurement just logs it in the system after the fact. no other approvals needed on our end."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-201B",
+      "messages": [
+        {
+          "message_ref": "MSG-201B1",
+          "timestamp": "2026-06-03T08:45:00Z",
+          "sender_ref": "Tobias Lindqvist",
+          "to_refs": ["seller"],
+          "cc_refs": ["Renata Oduya"],
+          "body": "as promised here's the security questionnaire filled out + our infra diagram. also got you 20 min with our infra lead next week to go through the SSO setup, calendar invite incoming."
+        },
+        {
+          "message_ref": "MSG-201B2",
+          "timestamp": "2026-06-19T14:10:00Z",
+          "sender_ref": "Tobias Lindqvist",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "following up - sent the rollout plan to renata this morning so it's on her radar before the next sync. let me know if you need anything else from our side before then."
+        }
+      ]
+    }
+  ]
+}

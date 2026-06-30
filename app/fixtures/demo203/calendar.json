@@ -1,0 +1,51 @@
+{
+  "events": [
+    {
+      "event_ref": "EVT-203A",
+      "timestamp": "2026-04-10T10:00:00Z",
+      "organizer_ref": "Helena Brandt",
+      "attendees": [
+        { "contact_ref": "Helena Brandt", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Felix Onyango", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-203B",
+      "timestamp": "2026-04-28T10:00:00Z",
+      "organizer_ref": "Helena Brandt",
+      "attendees": [
+        { "contact_ref": "Helena Brandt", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Felix Onyango", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Naledi Khumalo", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-203C",
+      "timestamp": "2026-05-12T10:00:00Z",
+      "organizer_ref": "Felix Onyango",
+      "attendees": [
+        { "contact_ref": "Helena Brandt", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Felix Onyango", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Naledi Khumalo", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-203D",
+      "timestamp": "2026-06-05T10:00:00Z",
+      "organizer_ref": "Felix Onyango",
+      "attendees": [
+        { "contact_ref": "Helena Brandt", "rsvp_status": "accepted", "attended": false },
+        { "contact_ref": "Felix Onyango", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-203E",
+      "timestamp": "2026-06-19T10:00:00Z",
+      "organizer_ref": "Felix Onyango",
+      "attendees": [
+        { "contact_ref": "Helena Brandt", "rsvp_status": "accepted", "attended": false },
+        { "contact_ref": "Felix Onyango", "rsvp_status": "accepted", "attended": true }
+      ]
+    }
+  ]
+}

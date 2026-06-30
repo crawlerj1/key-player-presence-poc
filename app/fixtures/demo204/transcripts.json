@@ -1,0 +1,73 @@
+{
+  "meetings": [
+    {
+      "meeting_ref": "MTG-204A",
+      "timestamp": "2026-04-20T11:00:00Z",
+      "attendees": ["Dimitri Kovalenko", "Ayesha Farooqi", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-204A1",
+          "speaker_ref": "Dimitri Kovalenko",
+          "text": "yeah let me grab a sample export from our current system, i'll get that to you by end of week so your team can poke at it.",
+          "duration_seconds": 50
+        },
+        {
+          "segment_ref": "SEG-204A2",
+          "speaker_ref": "Ayesha Farooqi",
+          "text": "this is so great, honestly one of the better demos we've sat through in a while, really cool stuff.",
+          "duration_seconds": 45
+        },
+        {
+          "segment_ref": "SEG-204A3",
+          "speaker_ref": "seller",
+          "text": "glad to hear it, appreciate the kind words.",
+          "duration_seconds": 20
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-204B",
+      "timestamp": "2026-05-18T11:00:00Z",
+      "attendees": ["Dimitri Kovalenko", "Ayesha Farooqi", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-204B1",
+          "speaker_ref": "Dimitri Kovalenko",
+          "text": "so on our side, i think it goes - infra signs off on the technical bits, and then... actually i'd need to double check what happens after that, there might be one more step but i'm not 100% sure, i'll find out and let you know.",
+          "duration_seconds": 75
+        },
+        {
+          "segment_ref": "SEG-204B2",
+          "speaker_ref": "Ayesha Farooqi",
+          "text": "yeah no this all sounds good to me, i'm just happy to be along for the ride honestly, you all seem to have it handled.",
+          "duration_seconds": 40
+        },
+        {
+          "segment_ref": "SEG-204B3",
+          "speaker_ref": "seller",
+          "text": "totally understandable, take your time on that.",
+          "duration_seconds": 25
+        }
+      ]
+    },
+    {
+      "meeting_ref": "MTG-204C",
+      "timestamp": "2026-06-09T11:00:00Z",
+      "attendees": ["Dimitri Kovalenko", "seller"],
+      "segments": [
+        {
+          "segment_ref": "SEG-204C1",
+          "speaker_ref": "Dimitri Kovalenko",
+          "text": "still chasing down that last piece with infra, sorry for the delay, everything else is good to go from my side though.",
+          "duration_seconds": 40
+        },
+        {
+          "segment_ref": "SEG-204C2",
+          "speaker_ref": "seller",
+          "text": "no rush at all, thanks for keeping us posted.",
+          "duration_seconds": 20
+        }
+      ]
+    }
+  ]
+}

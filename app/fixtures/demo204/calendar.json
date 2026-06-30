@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "event_ref": "EVT-204A",
+      "timestamp": "2026-04-20T11:00:00Z",
+      "organizer_ref": "Dimitri Kovalenko",
+      "attendees": [
+        { "contact_ref": "Dimitri Kovalenko", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Ayesha Farooqi", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-204B",
+      "timestamp": "2026-05-18T11:00:00Z",
+      "organizer_ref": "Dimitri Kovalenko",
+      "attendees": [
+        { "contact_ref": "Dimitri Kovalenko", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Ayesha Farooqi", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-204C",
+      "timestamp": "2026-06-09T11:00:00Z",
+      "organizer_ref": "Dimitri Kovalenko",
+      "attendees": [
+        { "contact_ref": "Dimitri Kovalenko", "rsvp_status": "accepted", "attended": true }
+      ]
+    }
+  ]
+}

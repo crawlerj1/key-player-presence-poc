@@ -2,13 +2,13 @@
   "events": [
     {
       "event_ref": "EVT-001",
-      "timestamp": "2026-05-01T10:00:00Z",
+      "timestamp": "2026-06-28T10:00:00Z",
       "organizer_ref": "Marcus Webb",
       "attendees": [
         {
           "contact_ref": "Sarah Chen",
           "rsvp_status": "accepted",
-          "attended": false
+          "attended": true
         },
         {
           "contact_ref": "Marcus Webb",

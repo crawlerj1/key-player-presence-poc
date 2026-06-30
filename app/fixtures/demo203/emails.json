@@ -1,0 +1,46 @@
+{
+  "threads": [
+    {
+      "thread_ref": "THR-203A",
+      "messages": [
+        {
+          "message_ref": "MSG-203A1",
+          "timestamp": "2026-04-11T08:30:00Z",
+          "sender_ref": "Helena Brandt",
+          "to_refs": ["seller"],
+          "cc_refs": ["Felix Onyango"],
+          "body": "good session yesterday, i'll get budget sign-off moving on our end this week."
+        },
+        {
+          "message_ref": "MSG-203A2",
+          "timestamp": "2026-05-15T17:50:00Z",
+          "sender_ref": "Helena Brandt",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "swamped this week with the board prep, will catch up properly after. felix has context if anything urgent comes up."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-203B",
+      "messages": [
+        {
+          "message_ref": "MSG-203B1",
+          "timestamp": "2026-06-08T09:15:00Z",
+          "sender_ref": "Felix Onyango",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "sent over the updated stakeholder list and the integration doc you asked for. also got naledi's team looped in on the technical review."
+        },
+        {
+          "message_ref": "MSG-203B2",
+          "timestamp": "2026-06-22T12:00:00Z",
+          "sender_ref": "Felix Onyango",
+          "to_refs": ["seller"],
+          "cc_refs": [],
+          "body": "checking in - still on track for the rollout date we talked about? happy to jump on a quick call if useful."
+        }
+      ]
+    }
+  ]
+}

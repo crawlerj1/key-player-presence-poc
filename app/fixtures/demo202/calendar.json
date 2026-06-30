@@ -1,0 +1,29 @@
+{
+  "events": [
+    {
+      "event_ref": "EVT-202B",
+      "timestamp": "2026-05-20T14:00:00Z",
+      "organizer_ref": "Marcus Ferreira",
+      "attendees": [
+        { "contact_ref": "Marcus Ferreira", "rsvp_status": "accepted", "attended": true },
+        { "contact_ref": "Dr. Wendell Ashworth", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-202A",
+      "timestamp": "2026-04-22T09:30:00Z",
+      "organizer_ref": "Marcus Ferreira",
+      "attendees": [
+        { "contact_ref": "Marcus Ferreira", "rsvp_status": "accepted", "attended": true }
+      ]
+    },
+    {
+      "event_ref": "EVT-202C",
+      "timestamp": "2026-06-10T11:00:00Z",
+      "organizer_ref": "Marcus Ferreira",
+      "attendees": [
+        { "contact_ref": "Marcus Ferreira", "rsvp_status": "accepted", "attended": true }
+      ]
+    }
+  ]
+}

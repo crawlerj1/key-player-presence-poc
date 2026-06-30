@@ -15,6 +15,8 @@ def main() -> None:
     parser.add_argument("--fixtures", required=True)
     parser.add_argument("--date", required=False)
     parser.add_argument("--out", required=False)
+    parser.add_argument("--window-start", required=False)
+    parser.add_argument("--window-end", required=False)
     args = parser.parse_args()
 
     fixtures_path = Path(args.fixtures)
@@ -28,7 +30,14 @@ def main() -> None:
         datetime.fromisoformat(args.date) if args.date else datetime.now(timezone.utc)
     )
 
-    result = asyncio.run(run_pipeline(args.deal_id, input_bundle, evaluation_date))
+    window = None
+    if args.window_start and args.window_end:
+        window = {
+            "start": datetime.fromisoformat(args.window_start),
+            "end": datetime.fromisoformat(args.window_end),
+        }
+
+    result = asyncio.run(run_pipeline(args.deal_id, input_bundle, evaluation_date, window=window))
 
     out_path = (
         Path(args.out)

@@ -1,0 +1,35 @@
+{
+  "deal_id": "DEAL-205",
+  "contacts": [
+    {
+      "contact_ref": "Soren Vikander",
+      "email": "soren.vikander@quillmark.co",
+      "role": "champion"
+    },
+    {
+      "contact_ref": "Isabela Cardoso",
+      "email": "isabela.cardoso@quillmark.co",
+      "role": null
+    },
+    {
+      "contact_ref": "Tariq Benali",
+      "email": "tariq.benali@quillmark.co",
+      "role": null
+    },
+    {
+      "contact_ref": "Lucia Petrova",
+      "email": "lucia.petrova@quillmark.co",
+      "role": null
+    },
+    {
+      "contact_ref": "Owen Mackey",
+      "email": "owen.mackey@quillmark.co",
+      "role": null
+    },
+    {
+      "contact_ref": "Renske Bakker",
+      "email": "renske.bakker@quillmark.co",
+      "role": null
+    }
+  ]
+}

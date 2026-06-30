@@ -1,0 +1,38 @@
+{
+  "threads": [
+    {
+      "thread_ref": "THR-202A",
+      "messages": [
+        {
+          "message_ref": "MSG-202A1",
+          "timestamp": "2026-04-23T10:15:00Z",
+          "sender_ref": "Marcus Ferreira",
+          "to_refs": ["seller"],
+          "cc_refs": ["Dr. Wendell Ashworth", "Greta Fenwick"],
+          "body": "looping in wendell and greta here for visibility, wendell's our VP of ops so he'll want to keep an eye on this even if he's not super hands on day to day."
+        },
+        {
+          "message_ref": "MSG-202A2",
+          "timestamp": "2026-05-21T09:00:00Z",
+          "sender_ref": "Marcus Ferreira",
+          "to_refs": ["seller"],
+          "cc_refs": ["Dr. Wendell Ashworth"],
+          "body": "good chat yesterday, sending over the notes. wendell sat in but i'll be the one driving this forward day to day."
+        }
+      ]
+    },
+    {
+      "thread_ref": "THR-202B",
+      "messages": [
+        {
+          "message_ref": "MSG-202B1",
+          "timestamp": "2026-06-11T13:40:00Z",
+          "sender_ref": "Marcus Ferreira",
+          "to_refs": ["seller"],
+          "cc_refs": ["Greta Fenwick"],
+          "body": "here's the updated timeline we discussed, keeping greta posted as usual since she tracks vendor stuff on her end."
+        }
+      ]
+    }
+  ]
+}

@@ -30,9 +30,10 @@ def _check_invited_never_joins(contact_ref: str, calendar_events: list[dict]) ->
 
 
 def _compute_speaking_time_trend(contact_ref, transcripts):
+    sorted_meetings = sorted(transcripts, key=lambda m: m["timestamp"])
     trend = []
 
-    for meeting in transcripts:
+    for meeting in sorted_meetings:
         total_duration = 0
         contact_duration = 0
 

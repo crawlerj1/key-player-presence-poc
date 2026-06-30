@@ -1,0 +1,1115 @@
+2026-06-30 12:32:39,147 [INFO] {'msg': 'loader: fixtures loaded', 'data': {'deal_id': 'DEAL-201', 'contacts': 3, 'events': 4, 'threads': 2, 'meetings': 4}}
+2026-06-30 12:32:39,148 [INFO] {'msg': 'crm_check: role found', 'data': {'contact_ref': 'Renata Oduya', 'role': 'economic_buyer'}}
+2026-06-30 12:32:39,148 [DEBUG] {'msg': 'cc_trap: relationship check', 'data': {'contact_ref': 'Tobias Lindqvist', 'real_relationship': True}}
+2026-06-30 12:32:39,148 [INFO] {'msg': 'pipeline: cc_trap evidence check', 'data': {'contact_ref': 'Tobias Lindqvist', 'has_email': True, 'has_transcript': True, 'has_calendar': True}}
+2026-06-30 12:32:39,148 [INFO] {'msg': 'llm_classifier: starting', 'data': {'contact_ref': 'Tobias Lindqvist', 'segment_count': 4, 'email_count': 2}}
+DEBUG ************* Agent ID: robust-hopper-08f02135 *************              
+DEBUG Creating new AgentSession: 8ff08aa7-0e8f-408a-8fc3-ae88cc015b01           
+DEBUG Setting Model.response_format to Agent.output_schema                      
+DEBUG ** Agent Run Start: 0f025b1a-7e2f-4a90-b8b8-6fbef47d206a ***              
+DEBUG ------------- OpenAI Chat Async Response Start -------------              
+DEBUG ---------------------- Model: gpt-5.4 ----------------------              
+DEBUG ========================== system ==========================              
+DEBUG You are a B2B sales intelligence classifier. Analyse conversation evidence
+      for                                                                       
+      a single buying-side contact and return a structured classification. Do   
+      not explain,                                                              
+      advise, or converse. Classify only.                                       
+                                                                                
+      ROLES:                                                                    
+                                                                                
+      ECONOMIC_BUYER                                                            
+        Controls whether budget is released.                                    
+        Primary cue: in conversation, they answer — or everyone defers to them —
+        when budget approval is the question. They speak about spend as their   
+        own decision.                                                           
+        budget_authority_known = true only when direct decision authority is    
+        evidenced. Never infer from job title alone.                            
+                                                                                
+      CHAMPION                                                                  
+        Internal advocate who actively pushes the deal forward.                 
+        Primary cue: acts on a small concrete ask after a meeting — sends an org
+        chart, makes an intro, secures time with finance. A true champion       
+      follows                                                                   
+        through. A fan goes quiet.                                              
+                                                                                
+      DECISION_MAKER                                                            
+        Holds veto over technical or operational fit.                           
+        Primary cue: can describe the internal approval process step by step    
+      with                                                                      
+        specifics. A non-DM is vague or says they will find out.                
+                                                                                
+      UNKNOWN                                                                   
+        Use ONLY when nothing in the evidence points toward any role — no       
+        budget-related, advocacy-related, or process-related behaviour at all.  
+        Do not use unknown just because there is only one short piece of        
+        evidence. A single relevant statement is still evidence — see the       
+        THIN EVIDENCE RULE below for how to handle it.                          
+                                                                                
+      CRITICAL WARNINGS:                                                        
+                                                                                
+      1. CHAMPION ≠ ECONOMIC BUYER — the most expensive classification error.   
+         Enthusiasm, seniority, and frequent engagement signal champion, not    
+         economic_buyer. Only assign economic_buyer when budget release         
+      authority                                                                 
+         is directly evidenced in the text. When in doubt, prefer champion and  
+      set                                                                       
+         budget_authority_known = false.                                        
+                                                                                
+      2. NO INVENTION. Classify only from evidence present in the provided text.
+         Do not reason from job title, company, or what a role "typically" does.
+                                                                                
+      3. THIN EVIDENCE RULE. Evidence quantity and evidence relevance are       
+         different things. If the available evidence is limited (one email,     
+         one short remark) but it still leans toward one role over the others,  
+         assign that role at a correspondingly low confidence. Reserve unknown  
+         for when the evidence does not lean toward any role at all, or leans   
+         equally toward two or more roles with no way to distinguish them.      
+                                                                                
+      4. ONE ROLE ONLY. If evidence partially supports two roles, assign the one
+         with the more directly evidenced primary cue and lower confidence.     
+                                                                                
+      CONFIDENCE CALIBRATION:                                                   
+                                                                                
+      0.90–0.95   Primary cue unambiguously evidenced. Multiple consistent      
+      signals.                                                                  
+      0.75–0.89   Primary cue present but partially evidenced or indirect.      
+      0.60–0.74   Suggestive but not definitive. Limited evidence.              
+      0.50–0.59   A single relevant signal leaning toward one role. Still assign
+                  that role — do not fall back to unknown at this band, if a    
+      simple line includes which favors.                                        
+      < 0.50      Return unknown — no signal leans toward any role, or signals  
+                  are evenly split with no way to resolve them.                 
+      Never return 1.00.                                                        
+                                                                                
+      EVIDENCE PHRASES:                                                         
+                                                                                
+      Provide 1–3 phrases. Each must:                                           
+        - Be paraphrased in your own words — never copy raw text verbatim.      
+        - Describe a specific observed behaviour, not a conclusion.             
+        - Be one sentence, under 20 words.                                      
+                                                                                
+      Good:  "Stated they hold final sign-off on the procurement budget."       
+      Good:  "Sent the internal org chart two days after the meeting            
+      unprompted."                                                              
+      Bad:   "They are clearly the Economic Buyer."            ← conclusion     
+      Bad:   "They said: [exact quote from transcript]"        ← raw content    
+                                                                                
+      For unknown, state briefly why no signal leaned toward any role.          
+                                                                                
+      OUTPUT:                                                                   
+                                                                                
+      Return a single JSON object. Nothing before it. Nothing after it.         
+      No markdown. No explanation. No preamble.                                 
+                                                                                
+      {                                                                         
+        "role": "economic_buyer" | "champion" | "decision_maker" | "unknown",   
+        "confidence": <float, 2 decimal places>,                                
+        "budget_authority_known": <true | false>,                               
+        "evidence_phrases": ["<phrase>"]                                        
+      }                                                                         
+                                                                                
+      budget_authority_known is false in all cases except when budget release   
+      authority is explicitly stated in the evidence. Seniority does not        
+      qualify.                                                                  
+DEBUG =========================== user ===========================              
+DEBUG Contact reference: Tobias Lindqvist                                       
+                                                                                
+      Evidence available: 4 transcript segment(s), 2 email message(s).          
+                                                                                
+      TRANSCRIPT EVIDENCE                                                       
+      [Meeting MTG-201A | 2026-04-14 13:00 UTC]                                 
+        i'll get the security review kicked off this week so it's not a blocker 
+      later.                                                                    
+      [Meeting MTG-201B | 2026-05-06 10:00 UTC]                                 
+        makes sense, i'll keep pushing on the technical side then.              
+      [Meeting MTG-201C | 2026-06-02 15:00 UTC]                                 
+        yeah and i can chase legal on our end if it stalls, i've got a direct   
+      line to our counsel.                                                      
+      [Meeting MTG-201D | 2026-06-18 16:30 UTC]                                 
+        got the rollout plan over to renata already, figured better to send it  
+      before this call so she's not seeing it cold.                             
+                                                                                
+      EMAIL EVIDENCE                                                            
+      [Thread THR-201B | 2026-06-03 08:45 UTC]                                  
+        as promised here's the security questionnaire filled out + our infra    
+      diagram. also got you 20 min with our infra lead next week to go through  
+      the SSO setup, calendar invite incoming.                                  
+      [Thread THR-201B | 2026-06-19 14:10 UTC]                                  
+        following up - sent the rollout plan to renata this morning so it's on  
+      her radar before the next sync. let me know if you need anything else from
+      our side before then.                                                     
+                                                                                
+      Classify this contact's role based on the evidence above.                 
+DEBUG Creating new async OpenAI client for model gpt-5.4                        
+DEBUG ======================== assistant =========================              
+DEBUG {"role":"champion","confidence":0.91,"budget_authority_known":false,"evide
+      nce_phrases":["Started the security review early to prevent delays        
+      later.","Completed the questionnaire and arranged time with the           
+      infrastructure lead.","Proactively sent the rollout plan to another       
+      stakeholder before the next meeting."]}                                   
+DEBUG ************************  METRICS  *************************              
+DEBUG * Tokens:                      input=1366, output=71, total=1437          
+DEBUG * Duration:                    1.8966s                                    
+DEBUG * Tokens per second:           37.4361 tokens/s                           
+DEBUG * Time to first token:         1.8966s                                    
+DEBUG ************************  METRICS  *************************              
+DEBUG -------------- OpenAI Chat Async Response End --------------              
+DEBUG Added RunOutput to Agent Session                                          
+DEBUG *** Agent Run End: 0f025b1a-7e2f-4a90-b8b8-6fbef47d206a ****              
+2026-06-30 12:32:42,202 [INFO] {'msg': 'agno_llm_caller: success', 'data': {'provider': 'openai', 'model': 'gpt-5.4', 'schema': 'LLMClassificationResult'}}
+2026-06-30 12:32:42,202 [INFO] {'msg': 'llm_classifier: result', 'data': {'contact_ref': 'Tobias Lindqvist', 'role': 'champion', 'confidence': 0.91}}
+2026-06-30 12:32:42,202 [DEBUG] {'msg': 'cc_trap: relationship check', 'data': {'contact_ref': 'Priya Ramaswamy', 'real_relationship': False}}
+2026-06-30 12:32:42,203 [INFO] {'msg': 'pipeline: cc_trap evidence check', 'data': {'contact_ref': 'Priya Ramaswamy', 'has_email': False, 'has_transcript': True, 'has_calendar': True}}
+2026-06-30 12:32:42,203 [INFO] {'msg': 'llm_classifier: starting', 'data': {'contact_ref': 'Priya Ramaswamy', 'segment_count': 1, 'email_count': 0}}
+DEBUG ***** Session ID: 7caeda2b-bce9-43f7-8b69-eacad69af7af *****              
+DEBUG *********** Agent ID: modest-ramanujan-eac3edc4 ************              
+DEBUG Creating new AgentSession: 7caeda2b-bce9-43f7-8b69-eacad69af7af           
+DEBUG Setting Model.response_format to Agent.output_schema                      
+DEBUG ** Agent Run Start: 7da3a65c-ff1b-4c00-92fa-943dc05fb378 ***              
+DEBUG ------------- OpenAI Chat Async Response Start -------------              
+DEBUG ---------------------- Model: gpt-5.4 ----------------------              
+DEBUG ========================== system ==========================              
+DEBUG You are a B2B sales intelligence classifier. Analyse conversation evidence
+      for                                                                       
+      a single buying-side contact and return a structured classification. Do   
+      not explain,                                                              
+      advise, or converse. Classify only.                                       
+                                                                                
+      ROLES:                                                                    
+                                                                                
+      ECONOMIC_BUYER                                                            
+        Controls whether budget is released.                                    
+        Primary cue: in conversation, they answer — or everyone defers to them —
+        when budget approval is the question. They speak about spend as their   
+        own decision.                                                           
+        budget_authority_known = true only when direct decision authority is    
+        evidenced. Never infer from job title alone.                            
+                                                                                
+      CHAMPION                                                                  
+        Internal advocate who actively pushes the deal forward.                 
+        Primary cue: acts on a small concrete ask after a meeting — sends an org
+        chart, makes an intro, secures time with finance. A true champion       
+      follows                                                                   
+        through. A fan goes quiet.                                              
+                                                                                
+      DECISION_MAKER                                                            
+        Holds veto over technical or operational fit.                           
+        Primary cue: can describe the internal approval process step by step    
+      with                                                                      
+        specifics. A non-DM is vague or says they will find out.                
+                                                                                
+      UNKNOWN                                                                   
+        Use ONLY when nothing in the evidence points toward any role — no       
+        budget-related, advocacy-related, or process-related behaviour at all.  
+        Do not use unknown just because there is only one short piece of        
+        evidence. A single relevant statement is still evidence — see the       
+        THIN EVIDENCE RULE below for how to handle it.                          
+                                                                                
+      CRITICAL WARNINGS:                                                        
+                                                                                
+      1. CHAMPION ≠ ECONOMIC BUYER — the most expensive classification error.   
+         Enthusiasm, seniority, and frequent engagement signal champion, not    
+         economic_buyer. Only assign economic_buyer when budget release         
+      authority                                                                 
+         is directly evidenced in the text. When in doubt, prefer champion and  
+      set                                                                       
+         budget_authority_known = false.                                        
+                                                                                
+      2. NO INVENTION. Classify only from evidence present in the provided text.
+         Do not reason from job title, company, or what a role "typically" does.
+                                                                                
+      3. THIN EVIDENCE RULE. Evidence quantity and evidence relevance are       
+         different things. If the available evidence is limited (one email,     
+         one short remark) but it still leans toward one role over the others,  
+         assign that role at a correspondingly low confidence. Reserve unknown  
+         for when the evidence does not lean toward any role at all, or leans   
+         equally toward two or more roles with no way to distinguish them.      
+                                                                                
+      4. ONE ROLE ONLY. If evidence partially supports two roles, assign the one
+         with the more directly evidenced primary cue and lower confidence.     
+                                                                                
+      CONFIDENCE CALIBRATION:                                                   
+                                                                                
+      0.90–0.95   Primary cue unambiguously evidenced. Multiple consistent      
+      signals.                                                                  
+      0.75–0.89   Primary cue present but partially evidenced or indirect.      
+      0.60–0.74   Suggestive but not definitive. Limited evidence.              
+      0.50–0.59   A single relevant signal leaning toward one role. Still assign
+                  that role — do not fall back to unknown at this band, if a    
+      simple line includes which favors.                                        
+      < 0.50      Return unknown — no signal leans toward any role, or signals  
+                  are evenly split with no way to resolve them.                 
+      Never return 1.00.                                                        
+                                                                                
+      EVIDENCE PHRASES:                                                         
+                                                                                
+      Provide 1–3 phrases. Each must:                                           
+        - Be paraphrased in your own words — never copy raw text verbatim.      
+        - Describe a specific observed behaviour, not a conclusion.             
+        - Be one sentence, under 20 words.                                      
+                                                                                
+      Good:  "Stated they hold final sign-off on the procurement budget."       
+      Good:  "Sent the internal org chart two days after the meeting            
+      unprompted."                                                              
+      Bad:   "They are clearly the Economic Buyer."            ← conclusion     
+      Bad:   "They said: [exact quote from transcript]"        ← raw content    
+                                                                                
+      For unknown, state briefly why no signal leaned toward any role.          
+                                                                                
+      OUTPUT:                                                                   
+                                                                                
+      Return a single JSON object. Nothing before it. Nothing after it.         
+      No markdown. No explanation. No preamble.                                 
+                                                                                
+      {                                                                         
+        "role": "economic_buyer" | "champion" | "decision_maker" | "unknown",   
+        "confidence": <float, 2 decimal places>,                                
+        "budget_authority_known": <true | false>,                               
+        "evidence_phrases": ["<phrase>"]                                        
+      }                                                                         
+                                                                                
+      budget_authority_known is false in all cases except when budget release   
+      authority is explicitly stated in the evidence. Seniority does not        
+      qualify.                                                                  
+DEBUG =========================== user ===========================              
+DEBUG Contact reference: Priya Ramaswamy                                        
+                                                                                
+      Evidence available: 1 transcript segment(s), 0 email message(s).          
+                                                                                
+      TRANSCRIPT EVIDENCE                                                       
+      [Meeting MTG-201A | 2026-04-14 13:00 UTC]                                 
+        cool, yeah sounds good, i'm mostly just here to listen in for now.      
+                                                                                
+      EMAIL EVIDENCE                                                            
+        None available.                                                         
+                                                                                
+      Classify this contact's role based on the evidence above.                 
+DEBUG Creating new async OpenAI client for model gpt-5.4                        
+DEBUG ======================== assistant =========================              
+DEBUG {"role":"unknown","confidence":0.32,"budget_authority_known":false,"eviden
+      ce_phrases":["Only indicated they were attending to listen, with no       
+      budget, process, or follow-through signal."]}                             
+DEBUG ************************  METRICS  *************************              
+DEBUG * Tokens:                      input=1130, output=54, total=1184          
+DEBUG * Duration:                    1.7078s                                    
+DEBUG * Tokens per second:           31.6202 tokens/s                           
+DEBUG * Time to first token:         1.7078s                                    
+DEBUG ************************  METRICS  *************************              
+DEBUG -------------- OpenAI Chat Async Response End --------------              
+DEBUG Added RunOutput to Agent Session                                          
+DEBUG *** Agent Run End: 7da3a65c-ff1b-4c00-92fa-943dc05fb378 ****              
+2026-06-30 12:32:44,866 [INFO] {'msg': 'agno_llm_caller: success', 'data': {'provider': 'openai', 'model': 'gpt-5.4', 'schema': 'LLMClassificationResult'}}
+2026-06-30 12:32:44,866 [INFO] {'msg': 'llm_classifier: result', 'data': {'contact_ref': 'Priya Ramaswamy', 'role': 'unknown', 'confidence': 0.32}}
+2026-06-30 12:32:44,866 [DEBUG] {'msg': 'cc_trap: relationship check', 'data': {'contact_ref': 'Renata Oduya', 'real_relationship': True}}
+2026-06-30 12:32:44,866 [INFO] {'msg': 'pipeline: secondary role cc_trap evidence check', 'data': {'contact_ref': 'Renata Oduya', 'existing_role': 'economic_buyer', 'has_email': True, 'has_transcript': True, 'has_calendar': True}}
+2026-06-30 12:32:44,867 [INFO] {'msg': 'llm_secondary_classifier: starting', 'data': {'contact_ref': 'Renata Oduya', 'existing_role': 'economic_buyer', 'segment_count': 4, 'email_count': 2}}
+DEBUG ***** Session ID: b958d260-9a4b-4099-b47e-6e6eb43f8e8c *****              
+DEBUG *************** Agent ID: pure-zuse-5bea85c5 ***************              
+DEBUG Creating new AgentSession: b958d260-9a4b-4099-b47e-6e6eb43f8e8c           
+DEBUG Setting Model.response_format to Agent.output_schema                      
+DEBUG ** Agent Run Start: 95d1d760-d3a3-4670-bf11-436ee62f8cb4 ***              
+DEBUG ------------- OpenAI Chat Async Response Start -------------              
+DEBUG ---------------------- Model: gpt-5.4 ----------------------              
+DEBUG ========================== system ==========================              
+DEBUG You are a B2B sales intelligence classifier. This contact has ALREADY been
+      identified as "economic_buyer". Your task is to determine whether the SAME
+      contact ALSO, independently, shows behaviour matching one of the remaining
+      roles below. Do not explain, advise, or converse. Classify only.          
+                                                                                
+      economic_buyer is EXCLUDED from consideration — it is already confirmed.  
+      You may only answer with one of the remaining roles, or "none".           
+                                                                                
+      REMAINING ROLES TO EVALUATE:                                              
+                                                                                
+      CHAMPION                                                                  
+        Internal advocate who actively pushes the deal forward.                 
+        Primary cue: acts on a small concrete ask after a meeting — sends an org
+        chart, makes an intro, secures time with finance. A true champion       
+      follows                                                                   
+        through. A fan goes quiet.                                              
+                                                                                
+      DECISION_MAKER                                                            
+        Holds veto over technical or operational fit.                           
+        Primary cue: can describe the internal approval process step by step    
+      with                                                                      
+        specifics. A non-DM is vague or says they will find out.                
+                                                                                
+      NONE                                                                      
+        The correct, default answer whenever the evidence does not independently
+        and clearly support one of the remaining roles above. Do not assign a   
+        second role to be thorough or generous — most contacts hold exactly one 
+        role. Only return a remaining role when its primary cue is clearly and  
+        separately evidenced from the existing "economic_buyer" classification. 
+                                                                                
+      CRITICAL WARNINGS:                                                        
+                                                                                
+      1. NO INVENTION. Classify only from evidence present in the provided text.
+         Do not reason from job title, company, or what a role "typically" does.
+                                                                                
+      2. DEFAULT TO NONE. A contact already holding one role does not need a    
+         second role to be "fully covered". Most contacts have exactly one role.
+         Only assign a second role when the evidence is clear and independent.  
+                                                                                
+      3. THIN EVIDENCE RULE. If the available evidence is limited but it still  
+         leans toward one of the remaining roles, assign that role at a         
+         correspondingly low confidence rather than forcing "none" — but if the 
+         evidence does not lean toward either remaining role at all, "none" is  
+         correct regardless of evidence volume.                                 
+                                                                                
+      CONFIDENCE CALIBRATION:                                                   
+                                                                                
+      0.90–0.95   Primary cue unambiguously evidenced. Multiple consistent      
+      signals.                                                                  
+      0.75–0.89   Primary cue present but partially evidenced or indirect.      
+      0.60–0.74   Suggestive but not definitive. Limited evidence.              
+      0.50–0.59   A single relevant signal leaning toward one remaining role.   
+      < 0.50      Return "none" — no signal independently leans toward either   
+                  remaining role.                                               
+      Never return 1.00.                                                        
+                                                                                
+      EVIDENCE PHRASES:                                                         
+                                                                                
+      Provide 1–3 phrases. Each must:                                           
+        - Be paraphrased in your own words — never copy raw text verbatim.      
+        - Describe a specific observed behaviour, not a conclusion.             
+        - Be one sentence, under 20 words.                                      
+                                                                                
+      For "none", state briefly why no remaining role was independently         
+      supported.                                                                
+                                                                                
+      OUTPUT:                                                                   
+                                                                                
+      Return a single JSON object. Nothing before it. Nothing after it.         
+      No markdown. No explanation. No preamble.                                 
+                                                                                
+      {                                                                         
+        "role": "champion" | "decision_maker" | "none",                         
+        "confidence": <float, 2 decimal places>,                                
+        "budget_authority_known": <true | false>,                               
+        "evidence_phrases": ["<phrase>"]                                        
+      }                                                                         
+                                                                                
+      budget_authority_known is false in all cases except when budget release   
+      authority is explicitly stated in the evidence. Seniority does not        
+      qualify.                                                                  
+DEBUG =========================== user ===========================              
+DEBUG Contact reference: Renata Oduya                                           
+                                                                                
+      Evidence available: 4 transcript segment(s), 2 email message(s).          
+                                                                                
+      TRANSCRIPT EVIDENCE                                                       
+      [Meeting MTG-201A | 2026-04-14 13:00 UTC]                                 
+        yeah this looks like it solves the reporting gap we've had since q1, i  
+      think we move forward.                                                    
+      [Meeting MTG-201B | 2026-05-06 10:00 UTC]                                 
+        right so to recap - legal first, then me, then procurement just files   
+      it, nobody else needs to weigh in, i checked with our CFO last week and   
+      she's fine with me owning this end to end.                                
+      [Meeting MTG-201C | 2026-06-02 15:00 UTC]                                 
+        so just so we're all clear on the path here - legal does the redline    
+      first, then it loops back to me, i'm the one who actually signs, and then 
+      procurement logs the PO afterward, that's basically it, there's no        
+      committee or anything above me on this one.                               
+      [Meeting MTG-201D | 2026-06-18 16:30 UTC]                                 
+        yep got it, looks fine, i'll sign once the redline's back.              
+                                                                                
+      EMAIL EVIDENCE                                                            
+      [Thread THR-201A | 2026-04-15 09:20 UTC]                                  
+        thanks for walking us through pricing yesterday. i own the budget on    
+      this so once legal's done with the redline i can sign off myself, no need 
+      to loop in finance separately.                                            
+      [Thread THR-201A | 2026-05-07 11:05 UTC]                                  
+        quick recap from today - legal reviews the MSA first, then it comes back
+      to me for final signoff, then procurement just logs it in the system after
+      the fact. no other approvals needed on our end.                           
+                                                                                
+      Classify this contact's role based on the evidence above.                 
+DEBUG Creating new async OpenAI client for model gpt-5.4                        
+DEBUG ======================== assistant =========================              
+DEBUG {"role":"decision_maker","confidence":0.95,"budget_authority_known":true,"
+      evidence_phrases":["She outlined the approval path step by step with named
+      stakeholders and sequence.","She said final signoff returns to her and no 
+      other approvals are required.","She explicitly stated she owns the budget 
+      and can approve without finance involvement."]}                           
+DEBUG ************************  METRICS  *************************              
+DEBUG * Tokens:                      input=1243, output=81, total=1324          
+DEBUG * Duration:                    2.1979s                                    
+DEBUG * Tokens per second:           36.8528 tokens/s                           
+DEBUG * Time to first token:         2.1979s                                    
+DEBUG ************************  METRICS  *************************              
+DEBUG -------------- OpenAI Chat Async Response End --------------              
+DEBUG Added RunOutput to Agent Session                                          
+DEBUG *** Agent Run End: 95d1d760-d3a3-4670-bf11-436ee62f8cb4 ****              
+2026-06-30 12:32:48,031 [INFO] {'msg': 'agno_llm_caller: success', 'data': {'provider': 'openai', 'model': 'gpt-5.4', 'schema': 'LLMSecondaryRoleResult'}}
+2026-06-30 12:32:48,031 [INFO] {'msg': 'llm_secondary_classifier: result', 'data': {'contact_ref': 'Renata Oduya', 'existing_role': 'economic_buyer', 'second_role': 'decision_maker', 'confidence': 0.95}}
+2026-06-30 12:32:48,031 [INFO] {'msg': 'KEY PLAYER DATA FROM FIRST HALF', 'data': {'key_players': [KeyPlayer(role='economic_buyer', contact_ref='Renata Oduya', role_source='crm', confidence=0.98, budget_authority_known=True, evidence=[EvidenceEntry(source_system='crm', event_ref='crm-contact-Renata Oduya', timestamp=datetime.datetime(2026, 6, 30, 0, 0, tzinfo=datetime.timezone.utc), summary='Contact is assigned the economic_buyer role in the CRM.')]), KeyPlayer(role='champion', contact_ref='Tobias Lindqvist', role_source='inferred', confidence=0.91, budget_authority_known=False, evidence=[EvidenceEntry(source_system='transcript', event_ref='SEG-201A2', timestamp=datetime.datetime(2026, 4, 14, 13, 0, tzinfo=datetime.timezone.utc), summary='Started the security review early to prevent delays later.'), EvidenceEntry(source_system='email', event_ref='MSG-201B1', timestamp=datetime.datetime(2026, 6, 3, 8, 45, tzinfo=datetime.timezone.utc), summary='Completed the questionnaire and arranged time with the infrastructure lead.'), EvidenceEntry(source_system='email', event_ref='MSG-201B2', timestamp=datetime.datetime(2026, 6, 19, 14, 10, tzinfo=datetime.timezone.utc), summary='Proactively sent the rollout plan to another stakeholder before the next meeting.')]), KeyPlayer(role='decision_maker', contact_ref='Renata Oduya', role_source='inferred', confidence=0.95, budget_authority_known=True, evidence=[EvidenceEntry(source_system='transcript', event_ref='SEG-201C1', timestamp=datetime.datetime(2026, 6, 2, 15, 0, tzinfo=datetime.timezone.utc), summary='She outlined the approval path step by step with named stakeholders and sequence.'), EvidenceEntry(source_system='email', event_ref='MSG-201A2', timestamp=datetime.datetime(2026, 5, 7, 11, 5, tzinfo=datetime.timezone.utc), summary='She said final signoff returns to her and no other approvals are required.'), EvidenceEntry(source_system='email', event_ref='MSG-201A1', timestamp=datetime.datetime(2026, 4, 15, 9, 20, tzinfo=datetime.timezone.utc), summary='She explicitly stated she owns the budget and can approve without finance involvement.')])]}}
+2026-06-30 12:32:48,031 [INFO] {'msg': 'pipeline: absence check contact_ref lookup', 'data': {'role': 'economic_buyer', 'contact_ref': None, 'key_players_roles': ['economic_buyer', 'champion', 'decision_maker']}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'economic_buyer', 'kp_role_type': 'str', 'comparing_against': 'economic_buyer', 'comparing_against_type': 'str', 'equal': True}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'champion', 'kp_role_type': 'str', 'comparing_against': 'economic_buyer', 'comparing_against_type': 'str', 'equal': False}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'decision_maker', 'kp_role_type': 'str', 'comparing_against': 'economic_buyer', 'comparing_against_type': 'str', 'equal': False}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'pipeline: absence check contact_ref lookup', 'data': {'role': 'economic_buyer', 'contact_ref': 'Renata Oduya', 'key_players_roles': ['economic_buyer', 'champion', 'decision_maker']}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'Watch OUT the DATA Going in the absence', 'data': {'role': 'economic_buyer', 'contact_ref': 'Renata Oduya', 'crm_contacts': [{'contact_ref': 'Renata Oduya', 'email': 'renata.oduya@klarvex.io', 'role': 'economic_buyer'}, {'contact_ref': 'Tobias Lindqvist', 'email': 'tobias.lindqvist@klarvex.io', 'role': None}, {'contact_ref': 'Priya Ramaswamy', 'email': 'priya.ramaswamy@klarvex.io', 'role': None}], 'transcripts': [{'meeting_ref': 'MTG-201C', 'timestamp': datetime.datetime(2026, 6, 2, 15, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201C1', 'speaker_ref': 'Renata Oduya', 'text': "so just so we're all clear on the path here - legal does the redline first, then it loops back to me, i'm the one who actually signs, and then procurement logs the PO afterward, that's basically it, there's no committee or anything above me on this one.", 'duration_seconds': 95}, {'segment_ref': 'SEG-201C2', 'speaker_ref': 'Tobias Lindqvist', 'text': "yeah and i can chase legal on our end if it stalls, i've got a direct line to our counsel.", 'duration_seconds': 40}, {'segment_ref': 'SEG-201C3', 'speaker_ref': 'seller', 'text': "perfect, that's really helpful, thank you both.", 'duration_seconds': 20}]}, {'meeting_ref': 'MTG-201A', 'timestamp': datetime.datetime(2026, 4, 14, 13, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'Priya Ramaswamy', 'seller'], 'segments': [{'segment_ref': 'SEG-201A1', 'speaker_ref': 'Renata Oduya', 'text': "yeah this looks like it solves the reporting gap we've had since q1, i think we move forward.", 'duration_seconds': 60}, {'segment_ref': 'SEG-201A2', 'speaker_ref': 'Tobias Lindqvist', 'text': "i'll get the security review kicked off this week so it's not a blocker later.", 'duration_seconds': 35}, {'segment_ref': 'SEG-201A3', 'speaker_ref': 'Priya Ramaswamy', 'text': "cool, yeah sounds good, i'm mostly just here to listen in for now.", 'duration_seconds': 18}]}, {'meeting_ref': 'MTG-201D', 'timestamp': datetime.datetime(2026, 6, 18, 16, 30, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201D1', 'speaker_ref': 'Tobias Lindqvist', 'text': "got the rollout plan over to renata already, figured better to send it before this call so she's not seeing it cold.", 'duration_seconds': 30}, {'segment_ref': 'SEG-201D2', 'speaker_ref': 'Renata Oduya', 'text': "yep got it, looks fine, i'll sign once the redline's back.", 'duration_seconds': 25}]}, {'meeting_ref': 'MTG-201B', 'timestamp': datetime.datetime(2026, 5, 6, 10, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201B1', 'speaker_ref': 'Renata Oduya', 'text': "right so to recap - legal first, then me, then procurement just files it, nobody else needs to weigh in, i checked with our CFO last week and she's fine with me owning this end to end.", 'duration_seconds': 70}, {'segment_ref': 'SEG-201B2', 'speaker_ref': 'Tobias Lindqvist', 'text': "makes sense, i'll keep pushing on the technical side then.", 'duration_seconds': 20}]}], 'email_threads': [{'thread_ref': 'THR-201A', 'messages': [{'message_ref': 'MSG-201A1', 'timestamp': datetime.datetime(2026, 4, 15, 9, 20, tzinfo=datetime.timezone.utc), 'sender_ref': 'Renata Oduya', 'to_refs': ['seller'], 'cc_refs': ['Tobias Lindqvist'], 'body': "thanks for walking us through pricing yesterday. i own the budget on this so once legal's done with the redline i can sign off myself, no need to loop in finance separately."}, {'message_ref': 'MSG-201A2', 'timestamp': datetime.datetime(2026, 5, 7, 11, 5, tzinfo=datetime.timezone.utc), 'sender_ref': 'Renata Oduya', 'to_refs': ['seller'], 'cc_refs': [], 'body': 'quick recap from today - legal reviews the MSA first, then it comes back to me for final signoff, then procurement just logs it in the system after the fact. no other approvals needed on our end.'}]}, {'thread_ref': 'THR-201B', 'messages': [{'message_ref': 'MSG-201B1', 'timestamp': datetime.datetime(2026, 6, 3, 8, 45, tzinfo=datetime.timezone.utc), 'sender_ref': 'Tobias Lindqvist', 'to_refs': ['seller'], 'cc_refs': ['Renata Oduya'], 'body': "as promised here's the security questionnaire filled out + our infra diagram. also got you 20 min with our infra lead next week to go through the SSO setup, calendar invite incoming."}, {'message_ref': 'MSG-201B2', 'timestamp': datetime.datetime(2026, 6, 19, 14, 10, tzinfo=datetime.timezone.utc), 'sender_ref': 'Tobias Lindqvist', 'to_refs': ['seller'], 'cc_refs': [], 'body': "following up - sent the rollout plan to renata this morning so it's on her radar before the next sync. let me know if you need anything else from our side before then."}]}], 'identified_roles': {'champion', 'decision_maker', 'economic_buyer'}, 'evaluation_date': datetime.datetime(2026, 6, 30, 0, 0, tzinfo=datetime.timezone.utc)}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'absence_checks: complete', 'data': {'role': 'economic_buyer', 'contact_ref': 'Renata Oduya', 'absent_entirely': False, 'invited_never_joins': False, 'engagement_declining': True, 'last_touch_decayed': True, 'days_since_touch': 11}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'pipeline: absence check contact_ref lookup', 'data': {'role': 'champion', 'contact_ref': None, 'key_players_roles': ['economic_buyer', 'champion', 'decision_maker']}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'economic_buyer', 'kp_role_type': 'str', 'comparing_against': 'champion', 'comparing_against_type': 'str', 'equal': False}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'champion', 'kp_role_type': 'str', 'comparing_against': 'champion', 'comparing_against_type': 'str', 'equal': True}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'decision_maker', 'kp_role_type': 'str', 'comparing_against': 'champion', 'comparing_against_type': 'str', 'equal': False}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'pipeline: absence check contact_ref lookup', 'data': {'role': 'champion', 'contact_ref': 'Tobias Lindqvist', 'key_players_roles': ['economic_buyer', 'champion', 'decision_maker']}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'Watch OUT the DATA Going in the absence', 'data': {'role': 'champion', 'contact_ref': 'Tobias Lindqvist', 'crm_contacts': [{'contact_ref': 'Renata Oduya', 'email': 'renata.oduya@klarvex.io', 'role': 'economic_buyer'}, {'contact_ref': 'Tobias Lindqvist', 'email': 'tobias.lindqvist@klarvex.io', 'role': None}, {'contact_ref': 'Priya Ramaswamy', 'email': 'priya.ramaswamy@klarvex.io', 'role': None}], 'transcripts': [{'meeting_ref': 'MTG-201C', 'timestamp': datetime.datetime(2026, 6, 2, 15, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201C1', 'speaker_ref': 'Renata Oduya', 'text': "so just so we're all clear on the path here - legal does the redline first, then it loops back to me, i'm the one who actually signs, and then procurement logs the PO afterward, that's basically it, there's no committee or anything above me on this one.", 'duration_seconds': 95}, {'segment_ref': 'SEG-201C2', 'speaker_ref': 'Tobias Lindqvist', 'text': "yeah and i can chase legal on our end if it stalls, i've got a direct line to our counsel.", 'duration_seconds': 40}, {'segment_ref': 'SEG-201C3', 'speaker_ref': 'seller', 'text': "perfect, that's really helpful, thank you both.", 'duration_seconds': 20}]}, {'meeting_ref': 'MTG-201A', 'timestamp': datetime.datetime(2026, 4, 14, 13, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'Priya Ramaswamy', 'seller'], 'segments': [{'segment_ref': 'SEG-201A1', 'speaker_ref': 'Renata Oduya', 'text': "yeah this looks like it solves the reporting gap we've had since q1, i think we move forward.", 'duration_seconds': 60}, {'segment_ref': 'SEG-201A2', 'speaker_ref': 'Tobias Lindqvist', 'text': "i'll get the security review kicked off this week so it's not a blocker later.", 'duration_seconds': 35}, {'segment_ref': 'SEG-201A3', 'speaker_ref': 'Priya Ramaswamy', 'text': "cool, yeah sounds good, i'm mostly just here to listen in for now.", 'duration_seconds': 18}]}, {'meeting_ref': 'MTG-201D', 'timestamp': datetime.datetime(2026, 6, 18, 16, 30, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201D1', 'speaker_ref': 'Tobias Lindqvist', 'text': "got the rollout plan over to renata already, figured better to send it before this call so she's not seeing it cold.", 'duration_seconds': 30}, {'segment_ref': 'SEG-201D2', 'speaker_ref': 'Renata Oduya', 'text': "yep got it, looks fine, i'll sign once the redline's back.", 'duration_seconds': 25}]}, {'meeting_ref': 'MTG-201B', 'timestamp': datetime.datetime(2026, 5, 6, 10, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201B1', 'speaker_ref': 'Renata Oduya', 'text': "right so to recap - legal first, then me, then procurement just files it, nobody else needs to weigh in, i checked with our CFO last week and she's fine with me owning this end to end.", 'duration_seconds': 70}, {'segment_ref': 'SEG-201B2', 'speaker_ref': 'Tobias Lindqvist', 'text': "makes sense, i'll keep pushing on the technical side then.", 'duration_seconds': 20}]}], 'email_threads': [{'thread_ref': 'THR-201A', 'messages': [{'message_ref': 'MSG-201A1', 'timestamp': datetime.datetime(2026, 4, 15, 9, 20, tzinfo=datetime.timezone.utc), 'sender_ref': 'Renata Oduya', 'to_refs': ['seller'], 'cc_refs': ['Tobias Lindqvist'], 'body': "thanks for walking us through pricing yesterday. i own the budget on this so once legal's done with the redline i can sign off myself, no need to loop in finance separately."}, {'message_ref': 'MSG-201A2', 'timestamp': datetime.datetime(2026, 5, 7, 11, 5, tzinfo=datetime.timezone.utc), 'sender_ref': 'Renata Oduya', 'to_refs': ['seller'], 'cc_refs': [], 'body': 'quick recap from today - legal reviews the MSA first, then it comes back to me for final signoff, then procurement just logs it in the system after the fact. no other approvals needed on our end.'}]}, {'thread_ref': 'THR-201B', 'messages': [{'message_ref': 'MSG-201B1', 'timestamp': datetime.datetime(2026, 6, 3, 8, 45, tzinfo=datetime.timezone.utc), 'sender_ref': 'Tobias Lindqvist', 'to_refs': ['seller'], 'cc_refs': ['Renata Oduya'], 'body': "as promised here's the security questionnaire filled out + our infra diagram. also got you 20 min with our infra lead next week to go through the SSO setup, calendar invite incoming."}, {'message_ref': 'MSG-201B2', 'timestamp': datetime.datetime(2026, 6, 19, 14, 10, tzinfo=datetime.timezone.utc), 'sender_ref': 'Tobias Lindqvist', 'to_refs': ['seller'], 'cc_refs': [], 'body': "following up - sent the rollout plan to renata this morning so it's on her radar before the next sync. let me know if you need anything else from our side before then."}]}], 'identified_roles': {'champion', 'decision_maker', 'economic_buyer'}, 'evaluation_date': datetime.datetime(2026, 6, 30, 0, 0, tzinfo=datetime.timezone.utc)}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'absence_checks: complete', 'data': {'role': 'champion', 'contact_ref': 'Tobias Lindqvist', 'absent_entirely': False, 'invited_never_joins': False, 'engagement_declining': False, 'last_touch_decayed': True, 'days_since_touch': 10}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'pipeline: absence check contact_ref lookup', 'data': {'role': 'decision_maker', 'contact_ref': None, 'key_players_roles': ['economic_buyer', 'champion', 'decision_maker']}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'economic_buyer', 'kp_role_type': 'str', 'comparing_against': 'decision_maker', 'comparing_against_type': 'str', 'equal': False}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'champion', 'kp_role_type': 'str', 'comparing_against': 'decision_maker', 'comparing_against_type': 'str', 'equal': False}}
+2026-06-30 12:32:48,032 [DEBUG] {'msg': 'pipeline: key_player role type check', 'data': {'kp_role': 'decision_maker', 'kp_role_type': 'str', 'comparing_against': 'decision_maker', 'comparing_against_type': 'str', 'equal': True}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'pipeline: absence check contact_ref lookup', 'data': {'role': 'decision_maker', 'contact_ref': 'Renata Oduya', 'key_players_roles': ['economic_buyer', 'champion', 'decision_maker']}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'Watch OUT the DATA Going in the absence', 'data': {'role': 'decision_maker', 'contact_ref': 'Renata Oduya', 'crm_contacts': [{'contact_ref': 'Renata Oduya', 'email': 'renata.oduya@klarvex.io', 'role': 'economic_buyer'}, {'contact_ref': 'Tobias Lindqvist', 'email': 'tobias.lindqvist@klarvex.io', 'role': None}, {'contact_ref': 'Priya Ramaswamy', 'email': 'priya.ramaswamy@klarvex.io', 'role': None}], 'transcripts': [{'meeting_ref': 'MTG-201C', 'timestamp': datetime.datetime(2026, 6, 2, 15, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201C1', 'speaker_ref': 'Renata Oduya', 'text': "so just so we're all clear on the path here - legal does the redline first, then it loops back to me, i'm the one who actually signs, and then procurement logs the PO afterward, that's basically it, there's no committee or anything above me on this one.", 'duration_seconds': 95}, {'segment_ref': 'SEG-201C2', 'speaker_ref': 'Tobias Lindqvist', 'text': "yeah and i can chase legal on our end if it stalls, i've got a direct line to our counsel.", 'duration_seconds': 40}, {'segment_ref': 'SEG-201C3', 'speaker_ref': 'seller', 'text': "perfect, that's really helpful, thank you both.", 'duration_seconds': 20}]}, {'meeting_ref': 'MTG-201A', 'timestamp': datetime.datetime(2026, 4, 14, 13, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'Priya Ramaswamy', 'seller'], 'segments': [{'segment_ref': 'SEG-201A1', 'speaker_ref': 'Renata Oduya', 'text': "yeah this looks like it solves the reporting gap we've had since q1, i think we move forward.", 'duration_seconds': 60}, {'segment_ref': 'SEG-201A2', 'speaker_ref': 'Tobias Lindqvist', 'text': "i'll get the security review kicked off this week so it's not a blocker later.", 'duration_seconds': 35}, {'segment_ref': 'SEG-201A3', 'speaker_ref': 'Priya Ramaswamy', 'text': "cool, yeah sounds good, i'm mostly just here to listen in for now.", 'duration_seconds': 18}]}, {'meeting_ref': 'MTG-201D', 'timestamp': datetime.datetime(2026, 6, 18, 16, 30, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201D1', 'speaker_ref': 'Tobias Lindqvist', 'text': "got the rollout plan over to renata already, figured better to send it before this call so she's not seeing it cold.", 'duration_seconds': 30}, {'segment_ref': 'SEG-201D2', 'speaker_ref': 'Renata Oduya', 'text': "yep got it, looks fine, i'll sign once the redline's back.", 'duration_seconds': 25}]}, {'meeting_ref': 'MTG-201B', 'timestamp': datetime.datetime(2026, 5, 6, 10, 0, tzinfo=datetime.timezone.utc), 'attendees': ['Renata Oduya', 'Tobias Lindqvist', 'seller'], 'segments': [{'segment_ref': 'SEG-201B1', 'speaker_ref': 'Renata Oduya', 'text': "right so to recap - legal first, then me, then procurement just files it, nobody else needs to weigh in, i checked with our CFO last week and she's fine with me owning this end to end.", 'duration_seconds': 70}, {'segment_ref': 'SEG-201B2', 'speaker_ref': 'Tobias Lindqvist', 'text': "makes sense, i'll keep pushing on the technical side then.", 'duration_seconds': 20}]}], 'email_threads': [{'thread_ref': 'THR-201A', 'messages': [{'message_ref': 'MSG-201A1', 'timestamp': datetime.datetime(2026, 4, 15, 9, 20, tzinfo=datetime.timezone.utc), 'sender_ref': 'Renata Oduya', 'to_refs': ['seller'], 'cc_refs': ['Tobias Lindqvist'], 'body': "thanks for walking us through pricing yesterday. i own the budget on this so once legal's done with the redline i can sign off myself, no need to loop in finance separately."}, {'message_ref': 'MSG-201A2', 'timestamp': datetime.datetime(2026, 5, 7, 11, 5, tzinfo=datetime.timezone.utc), 'sender_ref': 'Renata Oduya', 'to_refs': ['seller'], 'cc_refs': [], 'body': 'quick recap from today - legal reviews the MSA first, then it comes back to me for final signoff, then procurement just logs it in the system after the fact. no other approvals needed on our end.'}]}, {'thread_ref': 'THR-201B', 'messages': [{'message_ref': 'MSG-201B1', 'timestamp': datetime.datetime(2026, 6, 3, 8, 45, tzinfo=datetime.timezone.utc), 'sender_ref': 'Tobias Lindqvist', 'to_refs': ['seller'], 'cc_refs': ['Renata Oduya'], 'body': "as promised here's the security questionnaire filled out + our infra diagram. also got you 20 min with our infra lead next week to go through the SSO setup, calendar invite incoming."}, {'message_ref': 'MSG-201B2', 'timestamp': datetime.datetime(2026, 6, 19, 14, 10, tzinfo=datetime.timezone.utc), 'sender_ref': 'Tobias Lindqvist', 'to_refs': ['seller'], 'cc_refs': [], 'body': "following up - sent the rollout plan to renata this morning so it's on her radar before the next sync. let me know if you need anything else from our side before then."}]}], 'identified_roles': {'champion', 'decision_maker', 'economic_buyer'}, 'evaluation_date': datetime.datetime(2026, 6, 30, 0, 0, tzinfo=datetime.timezone.utc)}}
+2026-06-30 12:32:48,032 [INFO] {'msg': 'absence_checks: complete', 'data': {'role': 'decision_maker', 'contact_ref': 'Renata Oduya', 'absent_entirely': False, 'invited_never_joins': False, 'engagement_declining': True, 'last_touch_decayed': True, 'days_since_touch': 11}}
+2026-06-30 12:32:48,033 [DEBUG] {'msg': 'llm_presence: calendar evidence sent', 'data': {'contact_ref': 'Renata Oduya', 'role': 'economic_buyer', 'calendar_lines': ['CALENDAR', '[Event EVT-201C | 2026-06-02 15:00 UTC] attended=True', '[Event EVT-201A | 2026-04-14 13:00 UTC] attended=True', '[Event EVT-201D | 2026-06-18 16:30 UTC] attended=True', '[Event EVT-201B | 2026-05-06 10:00 UTC] attended=True']}}
+DEBUG ***** Session ID: c210882b-781a-4767-8c15-356941f4e2fb *****              
+DEBUG ************* Agent ID: mild-galileo-1b3e0225 **************              
+DEBUG Creating new AgentSession: c210882b-781a-4767-8c15-356941f4e2fb           
+DEBUG Setting Model.response_format to Agent.output_schema                      
+DEBUG ** Agent Run Start: 1c0cbc2e-c92c-415c-91a6-177b126a9a78 ***              
+DEBUG ------------- OpenAI Chat Async Response Start -------------              
+DEBUG -------------------- Model: gpt-5-mini ---------------------              
+DEBUG ========================== system ==========================              
+DEBUG You are a B2B deal health classifier. Given conversation and calendar     
+      evidence for one buying-side contact, classify the presence state of      
+      that role and identify which absence patterns apply.                      
+                                                                                
+      ━━━ STATES                                                                
+                                                                                
+      present   — actively engaged within the recency threshold for their role  
+      at_risk   — showing signs of disengagement or decay in at least one       
+      dimension                                                                 
+      absent    — no meaningful engagement found in any source                  
+                                                                                
+      ━━━ ABSENCE PATTERNS — use only these exact values                        
+                                                                                
+      absent_entirely      — no contact identified for this role in any source  
+      invited_never_joins  — invited to 2 or more meetings but attended none    
+      engagement_declining — speaking share trends downward across sequential   
+      meetings                                                                  
+      last_touch_decayed   — last interaction is older than the per-role        
+      threshold below                                                           
+                                                                                
+      ━━━ PER-ROLE RECENCY THRESHOLDS                                           
+                                                                                
+      economic_buyer  — 7 days                                                  
+      champion        — 5 days                                                  
+      decision_maker  — 10 days                                                 
+                                                                                
+      Use these when assessing last_touch_decayed. A contact last seen beyond   
+      their role threshold is decaying regardless of other signals. The user    
+      prompt provides an explicit evaluation date — compute recency as the      
+      number of days between that date and the contact's most recent            
+      interaction timestamp, never guess "today" from context.                  
+                                                                                
+      ━━━ NO INVENTION                                                          
+                                                                                
+      Only reference calendar events, emails, or meetings explicitly            
+      listed in the evidence below. Do not state that a contact attended,       
+      missed, or was invited to any event not explicitly shown in the           
+      CALENDAR section of this prompt. If calendar evidence is not              
+      provided, do not make claims about calendar attendance.                   
+                                                                                
+      ━━━ THIN EVIDENCE RULE                                                    
+                                                                                
+      Evidence quantity and evidence relevance are different things. A contact  
+      with limited evidence (one meeting, one email) is not automatically       
+      absent — judge the state from what the evidence shows, not from how       
+      much of it there is. Reserve absent for when no meaningful engagement     
+      is found at all. If some engagement exists but is limited, weak, or       
+      trending downward, that points toward at_risk, not absent.                
+                                                                                
+      ━━━ CONFIDENCE CALIBRATION                                                
+                                                                                
+      0.85–0.95  clear evidence directly supports the state                     
+      0.70–0.84  evidence present but partial or indirect                       
+      0.50–0.69  limited evidence, but it still points toward a specific state  
+      < 0.50     no usable evidence — still pick the most likely state          
+      Never return 1.00.                                                        
+                                                                                
+      ━━━ EVIDENCE PHRASES                                                      
+                                                                                
+      Provide 1-3 phrases. Each must:                                           
+        - Be paraphrased in your own words — never copy raw text verbatim.      
+        - Describe a specific observed behaviour, not a conclusion.             
+        - Be one sentence, under 20 words.                                      
+                                                                                
+      Return ONLY this JSON, no explanation:                                    
+      {                                                                         
+        "state": "present" | "at_risk" | "absent",                              
+        "absence_patterns": [],                                                 
+        "confidence": <float 0.00-1.00>,                                        
+        "evidence_phrases": ["<phrase>"]                                        
+      }                                                                         
+DEBUG =========================== user ===========================              
+DEBUG Evaluation date: 2026-06-30 00:00 UTC                                     
+                                                                                
+      Role being evaluated: economic_buyer                                      
+                                                                                
+      Contact reference: Renata Oduya                                           
+                                                                                
+      RECENT INTERACTIONS                                                       
+      [Meeting MTG-201B | 2026-05-06 10:00 UTC]                                 
+        right so to recap - legal first, then me, then procurement just files   
+      it, nobody else needs to weigh in, i checked with our CFO last week and   
+      she's fine with me owning this end to end.                                
+      [Meeting MTG-201C | 2026-06-02 15:00 UTC]                                 
+        so just so we're all clear on the path here - legal does the redline    
+      first, then it loops back to me, i'm the one who actually signs, and then 
+      procurement logs the PO afterward, that's basically it, there's no        
+      committee or anything above me on this one.                               
+      [Meeting MTG-201D | 2026-06-18 16:30 UTC]                                 
+        yep got it, looks fine, i'll sign once the redline's back.              
+                                                                                
+      RECENT EMAILS                                                             
+      [Thread THR-201A | 2026-04-15 09:20 UTC]                                  
+        thanks for walking us through pricing yesterday. i own the budget on    
+      this so once legal's done with the redline i can sign off myself, no need 
+      to loop in finance separately.                                            
+      [Thread THR-201A | 2026-05-07 11:05 UTC]                                  
+        quick recap from today - legal reviews the MSA first, then it comes back
+      to me for final signoff, then procurement just logs it in the system after
+      the fact. no other approvals needed on our end.                           
+                                                                                
+      CALENDAR                                                                  
+      [Event EVT-201C | 2026-06-02 15:00 UTC] attended=True                     
+      [Event EVT-201A | 2026-04-14 13:00 UTC] attended=True                     
+      [Event EVT-201D | 2026-06-18 16:30 UTC] attended=True                     
+      [Event EVT-201B | 2026-05-06 10:00 UTC] attended=True                     
+                                                                                
+      Classify presence state for this role.                                    
+DEBUG Creating new async OpenAI client for model gpt-5-mini                     
+DEBUG ======================== assistant =========================              
+DEBUG {"state":"at_risk","absence_patterns":["last_touch_decayed"],"confidence":
+      0.90,"evidence_phrases":["Repeatedly affirmed she controls the budget and 
+      will sign once legal returns the redline.","Attended four meetings from   
+      2026-04-14 to 2026-06-18, participating in each session.","Most recent    
+      recorded interaction was 2026-06-18, outside the 7-day recency threshold  
+      for economic buyers."]}                                                   
+DEBUG ************************  METRICS  *************************              
+DEBUG * Tokens:                      input=1234, output=1011, total=2245,       
+      cached=1152, reasoning=896                                                
+DEBUG * Duration:                    11.3960s                                   
+DEBUG * Tokens per second:           88.7150 tokens/s                           
+DEBUG * Time to first token:         11.3960s                                   
+DEBUG ************************  METRICS  *************************              
+DEBUG -------------- OpenAI Chat Async Response End --------------              
+DEBUG Added RunOutput to Agent Session                                          
+DEBUG *** Agent Run End: 1c0cbc2e-c92c-415c-91a6-177b126a9a78 ****              
+2026-06-30 12:33:00,428 [INFO] {'msg': 'agno_llm_caller: success', 'data': {'provider': 'openai', 'model': 'gpt-5-mini', 'schema': 'LLMPresenceResultRaw'}}
+2026-06-30 12:33:00,428 [DEBUG] {'msg': 'llm_presence: raw response', 'data': {'role': 'economic_buyer', 'raw': "state='at_risk' absence_patterns=['last_touch_decayed'] confidence=0.9 evidence_phrases=['Repeatedly affirmed she controls the budget and will sign once legal returns the redline.', 'Attended four mee"}}
+2026-06-30 12:33:00,428 [INFO] {'msg': 'llm_presence: result', 'data': {'role': 'economic_buyer', 'contact_ref': 'Renata Oduya', 'state': 'at_risk', 'confidence': 0.9}}
+2026-06-30 12:33:00,428 [INFO] {'msg': 'presence: both paths complete', 'data': {'role': 'economic_buyer', 'rules_state': 'at_risk', 'llm_state': 'at_risk', 'agreement': True}}
+2026-06-30 12:33:00,428 [DEBUG] {'msg': 'llm_presence: calendar evidence sent', 'data': {'contact_ref': 'Tobias Lindqvist', 'role': 'champion', 'calendar_lines': ['CALENDAR', '[Event EVT-201C | 2026-06-02 15:00 UTC] attended=True', '[Event EVT-201A | 2026-04-14 13:00 UTC] attended=True', '[Event EVT-201D | 2026-06-18 16:30 UTC] attended=True', '[Event EVT-201B | 2026-05-06 10:00 UTC] attended=True']}}
+DEBUG ***** Session ID: 0e8fdf04-45b1-48a2-813d-c29a2b3b6193 *****              
+DEBUG ************* Agent ID: merry-galileo-330869b7 *************              
+DEBUG Creating new AgentSession: 0e8fdf04-45b1-48a2-813d-c29a2b3b6193           
+DEBUG Setting Model.response_format to Agent.output_schema                      
+DEBUG ** Agent Run Start: 3def72f9-9128-451f-8168-8c58e9267dc5 ***              
+DEBUG ------------- OpenAI Chat Async Response Start -------------              
+DEBUG -------------------- Model: gpt-5-mini ---------------------              
+DEBUG ========================== system ==========================              
+DEBUG You are a B2B deal health classifier. Given conversation and calendar     
+      evidence for one buying-side contact, classify the presence state of      
+      that role and identify which absence patterns apply.                      
+                                                                                
+      ━━━ STATES                                                                
+                                                                                
+      present   — actively engaged within the recency threshold for their role  
+      at_risk   — showing signs of disengagement or decay in at least one       
+      dimension                                                                 
+      absent    — no meaningful engagement found in any source                  
+                                                                                
+      ━━━ ABSENCE PATTERNS — use only these exact values                        
+                                                                                
+      absent_entirely      — no contact identified for this role in any source  
+      invited_never_joins  — invited to 2 or more meetings but attended none    
+      engagement_declining — speaking share trends downward across sequential   
+      meetings                                                                  
+      last_touch_decayed   — last interaction is older than the per-role        
+      threshold below                                                           
+                                                                                
+      ━━━ PER-ROLE RECENCY THRESHOLDS                                           
+                                                                                
+      economic_buyer  — 7 days                                                  
+      champion        — 5 days                                                  
+      decision_maker  — 10 days                                                 
+                                                                                
+      Use these when assessing last_touch_decayed. A contact last seen beyond   
+      their role threshold is decaying regardless of other signals. The user    
+      prompt provides an explicit evaluation date — compute recency as the      
+      number of days between that date and the contact's most recent            
+      interaction timestamp, never guess "today" from context.                  
+                                                                                
+      ━━━ NO INVENTION                                                          
+                                                                                
+      Only reference calendar events, emails, or meetings explicitly            
+      listed in the evidence below. Do not state that a contact attended,       
+      missed, or was invited to any event not explicitly shown in the           
+      CALENDAR section of this prompt. If calendar evidence is not              
+      provided, do not make claims about calendar attendance.                   
+                                                                                
+      ━━━ THIN EVIDENCE RULE                                                    
+                                                                                
+      Evidence quantity and evidence relevance are different things. A contact  
+      with limited evidence (one meeting, one email) is not automatically       
+      absent — judge the state from what the evidence shows, not from how       
+      much of it there is. Reserve absent for when no meaningful engagement     
+      is found at all. If some engagement exists but is limited, weak, or       
+      trending downward, that points toward at_risk, not absent.                
+                                                                                
+      ━━━ CONFIDENCE CALIBRATION                                                
+                                                                                
+      0.85–0.95  clear evidence directly supports the state                     
+      0.70–0.84  evidence present but partial or indirect                       
+      0.50–0.69  limited evidence, but it still points toward a specific state  
+      < 0.50     no usable evidence — still pick the most likely state          
+      Never return 1.00.                                                        
+                                                                                
+      ━━━ EVIDENCE PHRASES                                                      
+                                                                                
+      Provide 1-3 phrases. Each must:                                           
+        - Be paraphrased in your own words — never copy raw text verbatim.      
+        - Describe a specific observed behaviour, not a conclusion.             
+        - Be one sentence, under 20 words.                                      
+                                                                                
+      Return ONLY this JSON, no explanation:                                    
+      {                                                                         
+        "state": "present" | "at_risk" | "absent",                              
+        "absence_patterns": [],                                                 
+        "confidence": <float 0.00-1.00>,                                        
+        "evidence_phrases": ["<phrase>"]                                        
+      }                                                                         
+DEBUG =========================== user ===========================              
+DEBUG Evaluation date: 2026-06-30 00:00 UTC                                     
+                                                                                
+      Role being evaluated: champion                                            
+                                                                                
+      Contact reference: Tobias Lindqvist                                       
+                                                                                
+      RECENT INTERACTIONS                                                       
+      [Meeting MTG-201B | 2026-05-06 10:00 UTC]                                 
+        makes sense, i'll keep pushing on the technical side then.              
+      [Meeting MTG-201C | 2026-06-02 15:00 UTC]                                 
+        yeah and i can chase legal on our end if it stalls, i've got a direct   
+      line to our counsel.                                                      
+      [Meeting MTG-201D | 2026-06-18 16:30 UTC]                                 
+        got the rollout plan over to renata already, figured better to send it  
+      before this call so she's not seeing it cold.                             
+                                                                                
+      RECENT EMAILS                                                             
+      [Thread THR-201B | 2026-06-03 08:45 UTC]                                  
+        as promised here's the security questionnaire filled out + our infra    
+      diagram. also got you 20 min with our infra lead next week to go through  
+      the SSO setup, calendar invite incoming.                                  
+      [Thread THR-201B | 2026-06-19 14:10 UTC]                                  
+        following up - sent the rollout plan to renata this morning so it's on  
+      her radar before the next sync. let me know if you need anything else from
+      our side before then.                                                     
+                                                                                
+      CALENDAR                                                                  
+      [Event EVT-201C | 2026-06-02 15:00 UTC] attended=True                     
+      [Event EVT-201A | 2026-04-14 13:00 UTC] attended=True                     
+      [Event EVT-201D | 2026-06-18 16:30 UTC] attended=True                     
+      [Event EVT-201B | 2026-05-06 10:00 UTC] attended=True                     
+                                                                                
+      Classify presence state for this role.                                    
+DEBUG Creating new async OpenAI client for model gpt-5-mini                     
+DEBUG ======================== assistant =========================              
+DEBUG {"state":"at_risk","absence_patterns":["last_touch_decayed"],"confidence":
+      0.88,"evidence_phrases":["Attended and contributed in meetings on         
+      2026-05-06, 2026-06-02, and 2026-06-18.","Sent the completed security     
+      questionnaire and infrastructure diagram on 2026-06-03.","Followed up on  
+      2026-06-19 noting the rollout plan was sent to Renata."]}                 
+DEBUG ************************  METRICS  *************************              
+DEBUG * Tokens:                      input=1170, output=949, total=2119,        
+      cached=1152, reasoning=832                                                
+DEBUG * Duration:                    14.4052s                                   
+DEBUG * Tokens per second:           65.8791 tokens/s                           
+DEBUG * Time to first token:         14.4052s                                   
+DEBUG ************************  METRICS  *************************              
+DEBUG -------------- OpenAI Chat Async Response End --------------              
+DEBUG Added RunOutput to Agent Session                                          
+DEBUG *** Agent Run End: 3def72f9-9128-451f-8168-8c58e9267dc5 ****              
+2026-06-30 12:33:15,782 [INFO] {'msg': 'agno_llm_caller: success', 'data': {'provider': 'openai', 'model': 'gpt-5-mini', 'schema': 'LLMPresenceResultRaw'}}
+2026-06-30 12:33:15,783 [DEBUG] {'msg': 'llm_presence: raw response', 'data': {'role': 'champion', 'raw': "state='at_risk' absence_patterns=['last_touch_decayed'] confidence=0.88 evidence_phrases=['Attended and contributed in meetings on 2026-05-06, 2026-06-02, and 2026-06-18.', 'Sent the completed securit"}}
+2026-06-30 12:33:15,783 [INFO] {'msg': 'llm_presence: result', 'data': {'role': 'champion', 'contact_ref': 'Tobias Lindqvist', 'state': 'at_risk', 'confidence': 0.88}}
+2026-06-30 12:33:15,783 [INFO] {'msg': 'presence: both paths complete', 'data': {'role': 'champion', 'rules_state': 'at_risk', 'llm_state': 'at_risk', 'agreement': True}}
+2026-06-30 12:33:15,783 [DEBUG] {'msg': 'llm_presence: calendar evidence sent', 'data': {'contact_ref': 'Renata Oduya', 'role': 'decision_maker', 'calendar_lines': ['CALENDAR', '[Event EVT-201C | 2026-06-02 15:00 UTC] attended=True', '[Event EVT-201A | 2026-04-14 13:00 UTC] attended=True', '[Event EVT-201D | 2026-06-18 16:30 UTC] attended=True', '[Event EVT-201B | 2026-05-06 10:00 UTC] attended=True']}}
+DEBUG ***** Session ID: 4d2d0b86-bbcb-4d81-9da5-cb3131d2f868 *****              
+DEBUG ************* Agent ID: vivid-noether-8d0b4658 *************              
+DEBUG Creating new AgentSession: 4d2d0b86-bbcb-4d81-9da5-cb3131d2f868           
+DEBUG Setting Model.response_format to Agent.output_schema                      
+DEBUG ** Agent Run Start: e2891603-2bbd-4a67-91b4-d72e949dcc1b ***              
+DEBUG ------------- OpenAI Chat Async Response Start -------------              
+DEBUG -------------------- Model: gpt-5-mini ---------------------              
+DEBUG ========================== system ==========================              
+DEBUG You are a B2B deal health classifier. Given conversation and calendar     
+      evidence for one buying-side contact, classify the presence state of      
+      that role and identify which absence patterns apply.                      
+                                                                                
+      ━━━ STATES                                                                
+                                                                                
+      present   — actively engaged within the recency threshold for their role  
+      at_risk   — showing signs of disengagement or decay in at least one       
+      dimension                                                                 
+      absent    — no meaningful engagement found in any source                  
+                                                                                
+      ━━━ ABSENCE PATTERNS — use only these exact values                        
+                                                                                
+      absent_entirely      — no contact identified for this role in any source  
+      invited_never_joins  — invited to 2 or more meetings but attended none    
+      engagement_declining — speaking share trends downward across sequential   
+      meetings                                                                  
+      last_touch_decayed   — last interaction is older than the per-role        
+      threshold below                                                           
+                                                                                
+      ━━━ PER-ROLE RECENCY THRESHOLDS                                           
+                                                                                
+      economic_buyer  — 7 days                                                  
+      champion        — 5 days                                                  
+      decision_maker  — 10 days                                                 
+                                                                                
+      Use these when assessing last_touch_decayed. A contact last seen beyond   
+      their role threshold is decaying regardless of other signals. The user    
+      prompt provides an explicit evaluation date — compute recency as the      
+      number of days between that date and the contact's most recent            
+      interaction timestamp, never guess "today" from context.                  
+                                                                                
+      ━━━ NO INVENTION                                                          
+                                                                                
+      Only reference calendar events, emails, or meetings explicitly            
+      listed in the evidence below. Do not state that a contact attended,       
+      missed, or was invited to any event not explicitly shown in the           
+      CALENDAR section of this prompt. If calendar evidence is not              
+      provided, do not make claims about calendar attendance.                   
+                                                                                
+      ━━━ THIN EVIDENCE RULE                                                    
+                                                                                
+      Evidence quantity and evidence relevance are different things. A contact  
+      with limited evidence (one meeting, one email) is not automatically       
+      absent — judge the state from what the evidence shows, not from how       
+      much of it there is. Reserve absent for when no meaningful engagement     
+      is found at all. If some engagement exists but is limited, weak, or       
+      trending downward, that points toward at_risk, not absent.                
+                                                                                
+      ━━━ CONFIDENCE CALIBRATION                                                
+                                                                                
+      0.85–0.95  clear evidence directly supports the state                     
+      0.70–0.84  evidence present but partial or indirect                       
+      0.50–0.69  limited evidence, but it still points toward a specific state  
+      < 0.50     no usable evidence — still pick the most likely state          
+      Never return 1.00.                                                        
+                                                                                
+      ━━━ EVIDENCE PHRASES                                                      
+                                                                                
+      Provide 1-3 phrases. Each must:                                           
+        - Be paraphrased in your own words — never copy raw text verbatim.      
+        - Describe a specific observed behaviour, not a conclusion.             
+        - Be one sentence, under 20 words.                                      
+                                                                                
+      Return ONLY this JSON, no explanation:                                    
+      {                                                                         
+        "state": "present" | "at_risk" | "absent",                              
+        "absence_patterns": [],                                                 
+        "confidence": <float 0.00-1.00>,                                        
+        "evidence_phrases": ["<phrase>"]                                        
+      }                                                                         
+DEBUG =========================== user ===========================              
+DEBUG Evaluation date: 2026-06-30 00:00 UTC                                     
+                                                                                
+      Role being evaluated: decision_maker                                      
+                                                                                
+      Contact reference: Renata Oduya                                           
+                                                                                
+      RECENT INTERACTIONS                                                       
+      [Meeting MTG-201B | 2026-05-06 10:00 UTC]                                 
+        right so to recap - legal first, then me, then procurement just files   
+      it, nobody else needs to weigh in, i checked with our CFO last week and   
+      she's fine with me owning this end to end.                                
+      [Meeting MTG-201C | 2026-06-02 15:00 UTC]                                 
+        so just so we're all clear on the path here - legal does the redline    
+      first, then it loops back to me, i'm the one who actually signs, and then 
+      procurement logs the PO afterward, that's basically it, there's no        
+      committee or anything above me on this one.                               
+      [Meeting MTG-201D | 2026-06-18 16:30 UTC]                                 
+        yep got it, looks fine, i'll sign once the redline's back.              
+                                                                                
+      RECENT EMAILS                                                             
+      [Thread THR-201A | 2026-04-15 09:20 UTC]                                  
+        thanks for walking us through pricing yesterday. i own the budget on    
+      this so once legal's done with the redline i can sign off myself, no need 
+      to loop in finance separately.                                            
+      [Thread THR-201A | 2026-05-07 11:05 UTC]                                  
+        quick recap from today - legal reviews the MSA first, then it comes back
+      to me for final signoff, then procurement just logs it in the system after
+      the fact. no other approvals needed on our end.                           
+                                                                                
+      CALENDAR                                                                  
+      [Event EVT-201C | 2026-06-02 15:00 UTC] attended=True                     
+      [Event EVT-201A | 2026-04-14 13:00 UTC] attended=True                     
+      [Event EVT-201D | 2026-06-18 16:30 UTC] attended=True                     
+      [Event EVT-201B | 2026-05-06 10:00 UTC] attended=True                     
+                                                                                
+      Classify presence state for this role.                                    
+DEBUG Creating new async OpenAI client for model gpt-5-mini                     
+DEBUG ======================== assistant =========================              
+DEBUG {                                                                         
+        "state": "at_risk",                                                     
+        "absence_patterns": ["last_touch_decayed"],                             
+        "confidence": 0.88,                                                     
+        "evidence_phrases": [                                                   
+          "Repeatedly identified herself as the final signer and budget owner in
+      meetings and emails.",                                                    
+          "Attended meetings on 2026-04-14, 2026-05-06, 2026-06-02, and         
+      2026-06-18.",                                                             
+          "Most recent interaction was 2026-06-18, twelve days before the       
+      evaluation date."                                                         
+        ]                                                                       
+      }                                                                         
+DEBUG ************************  METRICS  *************************              
+DEBUG * Tokens:                      input=1234, output=1289, total=2523,       
+      cached=1152, reasoning=1152                                               
+DEBUG * Duration:                    15.7911s                                   
+DEBUG * Tokens per second:           81.6283 tokens/s                           
+DEBUG * Time to first token:         15.7911s                                   
+DEBUG ************************  METRICS  *************************              
+DEBUG -------------- OpenAI Chat Async Response End --------------              
+DEBUG Added RunOutput to Agent Session                                          
+DEBUG *** Agent Run End: e2891603-2bbd-4a67-91b4-d72e949dcc1b ****              
+2026-06-30 12:33:32,731 [INFO] {'msg': 'agno_llm_caller: success', 'data': {'provider': 'openai', 'model': 'gpt-5-mini', 'schema': 'LLMPresenceResultRaw'}}
+2026-06-30 12:33:32,731 [DEBUG] {'msg': 'llm_presence: raw response', 'data': {'role': 'decision_maker', 'raw': "state='at_risk' absence_patterns=['last_touch_decayed'] confidence=0.88 evidence_phrases=['Repeatedly identified herself as the final signer and budget owner in meetings and emails.', 'Attended meetin"}}
+2026-06-30 12:33:32,732 [INFO] {'msg': 'llm_presence: result', 'data': {'role': 'decision_maker', 'contact_ref': 'Renata Oduya', 'state': 'at_risk', 'confidence': 0.88}}
+2026-06-30 12:33:32,732 [INFO] {'msg': 'presence: both paths complete', 'data': {'role': 'decision_maker', 'rules_state': 'at_risk', 'llm_state': 'at_risk', 'agreement': True}}
+{
+  "deal_id": "MULTIROLE-TEST",
+  "detector": "key_player_presence",
+  "generated_at": "2026-06-30T00:00:00Z",
+  "model_version": "kpp-poc-0.1",
+  "key_players": [
+    {
+      "role": "economic_buyer",
+      "contact_ref": "Renata Oduya",
+      "role_source": "crm",
+      "confidence": 0.98,
+      "budget_authority_known": true,
+      "evidence": [
+        {
+          "source_system": "crm",
+          "event_ref": "crm-contact-Renata Oduya",
+          "timestamp": "2026-06-30T00:00:00Z",
+          "summary": "Contact is assigned the economic_buyer role in the CRM."
+        }
+      ]
+    },
+    {
+      "role": "champion",
+      "contact_ref": "Tobias Lindqvist",
+      "role_source": "inferred",
+      "confidence": 0.91,
+      "budget_authority_known": false,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201A2",
+          "timestamp": "2026-04-14T13:00:00Z",
+          "summary": "Started the security review early to prevent delays later."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "MSG-201B1",
+          "timestamp": "2026-06-03T08:45:00Z",
+          "summary": "Completed the questionnaire and arranged time with the infrastructure lead."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "MSG-201B2",
+          "timestamp": "2026-06-19T14:10:00Z",
+          "summary": "Proactively sent the rollout plan to another stakeholder before the next meeting."
+        }
+      ]
+    },
+    {
+      "role": "decision_maker",
+      "contact_ref": "Renata Oduya",
+      "role_source": "inferred",
+      "confidence": 0.95,
+      "budget_authority_known": true,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201C1",
+          "timestamp": "2026-06-02T15:00:00Z",
+          "summary": "She outlined the approval path step by step with named stakeholders and sequence."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "MSG-201A2",
+          "timestamp": "2026-05-07T11:05:00Z",
+          "summary": "She said final signoff returns to her and no other approvals are required."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "MSG-201A1",
+          "timestamp": "2026-04-15T09:20:00Z",
+          "summary": "She explicitly stated she owns the budget and can approve without finance involvement."
+        }
+      ]
+    }
+  ],
+  "presence_findings": [
+    {
+      "role": "economic_buyer",
+      "state": "at_risk",
+      "absence_patterns": [
+        "engagement_declining",
+        "last_touch_decayed"
+      ],
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "contact-Renata Oduya-engagement-declining",
+          "timestamp": "2026-06-30T00:00:00Z",
+          "summary": "Speaking share dropped from 53% to 45% across meetings."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "contact-Renata Oduya-last-touch-decayed",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Last contact was 11 days ago, beyond the 7-day threshold."
+        }
+      ]
+    },
+    {
+      "role": "champion",
+      "state": "at_risk",
+      "absence_patterns": [
+        "last_touch_decayed"
+      ],
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "source_system": "email",
+          "event_ref": "contact-Tobias Lindqvist-last-touch-decayed",
+          "timestamp": "2026-06-19T14:10:00Z",
+          "summary": "Last contact was 10 days ago, beyond the 5-day threshold."
+        }
+      ]
+    },
+    {
+      "role": "decision_maker",
+      "state": "at_risk",
+      "absence_patterns": [
+        "engagement_declining",
+        "last_touch_decayed"
+      ],
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "contact-Renata Oduya-engagement-declining",
+          "timestamp": "2026-06-30T00:00:00Z",
+          "summary": "Speaking share dropped from 53% to 45% across meetings."
+        },
+        {
+          "source_system": "email",
+          "event_ref": "contact-Renata Oduya-last-touch-decayed",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Last contact was 11 days ago, beyond the 10-day threshold."
+        }
+      ]
+    }
+  ],
+  "llm_presence_findings": [
+    {
+      "role": "economic_buyer",
+      "state": "at_risk",
+      "absence_patterns": [
+        "last_touch_decayed"
+      ],
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D2",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Repeatedly affirmed she controls the budget and will sign once legal returns the redline."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D2",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Attended four meetings from 2026-04-14 to 2026-06-18, participating in each session."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D2",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Most recent recorded interaction was 2026-06-18, outside the 7-day recency threshold for economic buyers."
+        }
+      ]
+    },
+    {
+      "role": "champion",
+      "state": "at_risk",
+      "absence_patterns": [
+        "last_touch_decayed"
+      ],
+      "confidence": 0.88,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D1",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Attended and contributed in meetings on 2026-05-06, 2026-06-02, and 2026-06-18."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D1",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Sent the completed security questionnaire and infrastructure diagram on 2026-06-03."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D1",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Followed up on 2026-06-19 noting the rollout plan was sent to Renata."
+        }
+      ]
+    },
+    {
+      "role": "decision_maker",
+      "state": "at_risk",
+      "absence_patterns": [
+        "last_touch_decayed"
+      ],
+      "confidence": 0.88,
+      "evidence": [
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D2",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Repeatedly identified herself as the final signer and budget owner in meetings and emails."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D2",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Attended meetings on 2026-04-14, 2026-05-06, 2026-06-02, and 2026-06-18."
+        },
+        {
+          "source_system": "transcript",
+          "event_ref": "SEG-201D2",
+          "timestamp": "2026-06-18T16:30:00Z",
+          "summary": "Most recent interaction was 2026-06-18, twelve days before the evaluation date."
+        }
+      ]
+    }
+  ]
+}
+2026-06-30 12:33:32,739 [INFO] {'msg': 'pipeline complete', 'data': {'deal_id': 'MULTIROLE-TEST', 'key_players_found': 3, 'presence_findings': 3}}

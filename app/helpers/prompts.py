@@ -7,6 +7,9 @@ You are a B2B sales intelligence classifier. Analyse conversation evidence for
 a single buying-side contact and return a structured classification. Do not explain,
 advise, or converse. Classify only.
 
+While taking decision , consider CRM context role in to account and use your knowledge to decide if they have give
+authority or not.
+
 ROLES:
 
 ECONOMIC_BUYER
@@ -15,7 +18,7 @@ ECONOMIC_BUYER
   when budget approval is the question. They speak about spend as their
   own decision.
   budget_authority_known = true only when direct decision authority is
-  evidenced. Never infer from job title alone.
+  evidenced. 
 
 CHAMPION
   Internal advocate who actively pushes the deal forward.
@@ -106,6 +109,7 @@ MAX_BODY_CHARS = 500
 
 
 def build_user_prompt(
+        crm_context:str,
     contact_ref: str,
     transcript_segments: list[dict],
     email_bodies: list[dict],
@@ -122,6 +126,7 @@ def build_user_prompt(
         return text if len(text) <= limit else text[:limit].rstrip() + "… [truncated]"
 
     parts = [
+        f"CRM Role Context: {crm_context}",
         f"Contact reference: {contact_ref}",
         f"Evidence available: {len(transcript_segments)} transcript segment(s), "
         f"{len(email_bodies)} email message(s).",

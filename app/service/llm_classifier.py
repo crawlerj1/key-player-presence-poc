@@ -8,6 +8,7 @@ from app.schema import EvidenceEntry, KeyPlayer, LLMClassificationResult
 
 
 async def classify_contact(
+    crm_context:str,
     contact_ref: str,
     transcript_segments: list[dict],
     email_bodies: list[dict],
@@ -22,6 +23,7 @@ async def classify_contact(
             {
                 "msg": "llm_classifier: starting",
                 "data": {
+                    "crm_context":crm_context,
                     "contact_ref": contact_ref,
                     "segment_count": len(transcript_segments),
                     "email_count": len(email_bodies),
@@ -30,7 +32,7 @@ async def classify_contact(
         )
 
         system_prompt = build_system_prompt()
-        user_prompt = build_user_prompt(contact_ref, transcript_segments, email_bodies)
+        user_prompt = build_user_prompt(crm_context,contact_ref, transcript_segments, email_bodies)
 
         result: LLMClassificationResult | None = await BaseService.agno_llm_caller(
             provider=settings.LLM_PROVIDER,

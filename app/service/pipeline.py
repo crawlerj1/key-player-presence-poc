@@ -91,8 +91,8 @@ async def run_pipeline(
         unassigned_contacts = [
             c
             for c in input_bundle["crm"]["contacts"]
-            if c.get("role") in (None, "") and c["contact_ref"] not in crm_assigned_refs
-        ]
+            if  c["contact_ref"] not in crm_assigned_refs
+          ]
 
         inferred_players: list[KeyPlayer] = []
 
@@ -160,6 +160,7 @@ async def run_pipeline(
                 continue
 
             kp = await classify_contact(
+                crm_context=contact.get("role"),
                 contact_ref=contact_ref,
                 transcript_segments=segments,
                 email_bodies=sent_emails,

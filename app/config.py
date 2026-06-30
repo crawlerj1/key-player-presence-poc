@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     LLM_PRESENCE_MODEL: str = "gpt-5-mini"
     LLM_PRESENCE_ENABLED: bool = True
     MODEL_VERSION: str = "kpp-poc-0.1"
-    DEBUG: bool = True
+    DEBUG: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",

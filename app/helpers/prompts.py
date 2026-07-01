@@ -18,7 +18,7 @@ ECONOMIC_BUYER
   when budget approval is the question. They speak about spend as their
   own decision.
   budget_authority_known = true only when direct decision authority is
-  evidenced. 
+  evidenced.  Mainly Talk about budget, spend, or approval.
 
 CHAMPION
   Internal advocate who actively pushes the deal forward.
@@ -96,8 +96,6 @@ No markdown. No explanation. No preamble.
   "evidence_phrases": ["<phrase>"]
 }
 
-budget_authority_known is false in all cases except when budget release
-authority is explicitly stated in the evidence. Seniority does not qualify.
 """.strip()
 
 
